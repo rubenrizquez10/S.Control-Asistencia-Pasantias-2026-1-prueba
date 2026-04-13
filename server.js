@@ -1,0 +1,113 @@
+// ====================================
+// SISTEMA SIBCI GUARICO - ARQUITECTURA MVC
+// ====================================
+//
+// ESTRUCTURA:
+// ├── config/           Configuraciones
+// ├── controllers/      Controladores
+// ├── middlewares/      Middlewares
+// ├── models/           Modelos
+// ├── public/           Frontend (Vistas)
+// ├── routes/           Rutas
+// ├── data/             Base de datos
+
+const express = require('express');
+const bodyParser = require('body-parser');
+const session = require('express-session');
+const path = require('path');
+
+const app = express();
+const PORT = 3000;
+
+// Configuración general
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static('public'));
+app.use(session({
+    secret: 'sibci-guarico-secret-key-2026',
+    resave: false,
+    saveUninitialized: false,
+    cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }
+}));
+
+// Importar middlewares
+const { requireAuth, requireRole } = require('./middlewares/auth');
+const { verificarPermisos, verificarDepartamentoEmpleado } = require('./middlewares/security');
+
+// Importar controladores
+const authController = require('./controllers/authController');
+const empleadoController = require('./controllers/empleadoController');
+const horarioController = require('./controllers/horarioController');
+const departamentoController = require('./controllers/departamentoController');
+const turnoController = require('./controllers/turnoController');
+const faltaController = require('./controllers/faltaController');
+const vacacionesController = require('./controllers/vacacionesController');
+
+// ====================================
+// RUTAS CON SEGURIDAD AVANZADA
+// ====================================
+
+// Autenticación
+app.post('/api/login', authController.login);
+app.post('/api/logout', requireAuth, authController.logout);
+app.get('/api/usuario-actual', requireAuth, authController.usuarioActual);
+
+// Departamentos
+app.get('/api/departamentos', requireAuth, departamentoController.listar);
+app.post('/api/departamentos', verificarPermisos('administrador'), departamentoController.crear);
+
+// Empleados - VERIFICACIÓN TOKEN Y ROLES ANTES DE ACCESO
+app.get('/api/empleados', requireAuth, empleadoController.listar);
+app.get('/api/empleados/:id', requireAuth, empleadoController.obtener);
+app.post('/api/empleados', verificarPermisos('administrador', 'rrhh'), empleadoController.crear);
+app.put('/api/empleados/:id', verificarPermisos('administrador', 'rrhh'), empleadoController.actualizar);
+app.delete('/api/empleados/:id', verificarPermisos('administrador'), empleadoController.eliminar);
+
+// Turnos Definidos
+app.get('/api/turnos', requireAuth, turnoController.listar);
+app.post('/api/turnos', verificarPermisos('administrador'), turnoController.crear);
+app.put('/api/turnos/:id', verificarPermisos('administrador'), turnoController.actualizar);
+app.delete('/api/turnos/:id', verificarPermisos('administrador'), turnoController.eliminar);
+
+// Calendario Horarios
+app.get('/api/horarios', requireAuth, horarioController.listar);
+app.post('/api/horarios', [
+    verificarPermisos('administrador', 'jefe_departamento'),
+    verificarDepartamentoEmpleado
+], horarioController.crear);
+app.put('/api/horarios/:id', [
+    verificarPermisos('administrador', 'jefe_departamento')
+], horarioController.actualizar);
+app.delete('/api/horarios/:id', [
+    verificarPermisos('administrador', 'jefe_departamento')
+], horarioController.eliminar);
+
+// Faltas
+app.get('/api/faltas', requireAuth, faltaController.listar);
+app.post('/api/faltas', verificarPermisos('administrador', 'rrhh', 'jefe_departamento'), faltaController.crear);
+
+// Vacaciones
+app.get('/api/vacaciones', requireAuth, vacacionesController.listar);
+app.post('/api/vacaciones', verificarPermisos('administrador', 'rrhh'), vacacionesController.crear);
+
+// Ruta principal
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// Inicio del servidor
+app.listen(PORT, () => {
+    console.log('========================================');
+    console.log('  SISTEMA SIBCI GUARICO - MVC');
+    console.log('  Servidor corriendo en http://localhost:' + PORT);
+    console.log('========================================');
+    console.log('✅ SEGURIDAD ACTIVADA:');
+    console.log('   - Verificación de token en rutas sensibles');
+    console.log('   - Validación de roles y permisos');
+    console.log('   - Control de departamentos para jefes');
+    console.log('========================================');
+    console.log('Credenciales de acceso:');
+    console.log('  Admin: admin@fundacion.com / admin123');
+    console.log('  RRHH: rrhh@fundacion.com / rrhh123');
+    console.log('========================================');
+});

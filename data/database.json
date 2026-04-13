@@ -1,0 +1,178 @@
+{
+  "usuarios": [
+    {
+      "id": "admin-001",
+      "nombre": "Administrador Principal",
+      "email": "admin@fundacion.com",
+      "password": "$2b$12$7plYFrEfQ.CqsrFW2Z8A.OpQWLH0kMr8JUyjXxC2NomTnoo6221ve",
+      "rol": "administrador",
+      "jerarquia": 1,
+      "departamentoId": null,
+      "activo": true,
+      "fechaCreacion": "2026-01-01T00:00:00.000Z",
+      "apellido": "",
+      "cedula": "00000000",
+      "correo": "admin@fundacion.com",
+      "cargo": "Administrador General"
+    },
+    {
+      "id": "rrhh-001",
+      "nombre": "Responsable de RRHH",
+      "email": "rrhh@fundacion.com",
+      "password": "$2b$12$5gqBP9PLBmzAbvNlDmEsVuZhkP6dC.vgW/SLaaTMI28ytKNAmAuQy",
+      "rol": "rrhh",
+      "jerarquia": 2,
+      "departamentoId": null,
+      "activo": true,
+      "fechaCreacion": "2026-01-01T00:00:00.000Z",
+      "apellido": "",
+      "cedula": "00000001",
+      "correo": "rrhh@fundacion.com",
+      "cargo": "Jefe de Recursos Humanos"
+    }
+  ],
+  "departamentos": [
+    {
+      "id": "dept-001",
+      "nombre": "Dirección General",
+      "descripcion": "Dirección y gerencia general de la fundación",
+      "activo": true
+    },
+    {
+      "id": "dept-002",
+      "nombre": "Recursos Humanos",
+      "descripcion": "Gestión del personal",
+      "activo": true
+    },
+    {
+      "id": "dept-003",
+      "nombre": "Tecnología",
+      "descripcion": "Sistemas y tecnología",
+      "activo": true
+    },
+    {
+      "id": "dept-004",
+      "nombre": "Administración",
+      "descripcion": "Área administrativa",
+      "activo": true
+    }
+  ],
+  "empleados": [
+    {
+      "id": "emp-001",
+      "nombre": "Juan Pérez",
+      "cedula": "12345678",
+      "email": "juan.perez@fundacion.com",
+      "telefono": "0412-1234567",
+      "departamentoId": "dept-003",
+      "cargo": "Desarrollador",
+      "tipoContrato": "fijo",
+      "activo": true,
+      "fechaIngreso": "2026-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "emp-002",
+      "nombre": "María López",
+      "cedula": "23456789",
+      "email": "maria.lopez@fundacion.com",
+      "telefono": "0414-2345678",
+      "departamentoId": "dept-002",
+      "cargo": "Analista de RRHH",
+      "tipoContrato": "fijo",
+      "activo": true,
+      "fechaIngreso": "2026-02-01T00:00:00.000Z"
+    }
+  ],
+  "turnos": [
+    {
+      "id": "turno-001",
+      "nombre": "Mañana",
+      "horaInicio": "08:00",
+      "horaFin": "12:00",
+      "descripcion": "Turno matutino"
+    },
+    {
+      "id": "turno-002",
+      "nombre": "Tarde",
+      "horaInicio": "13:00",
+      "horaFin": "17:00",
+      "descripcion": "Turno vespertino"
+    },
+    {
+      "id": "turno-003",
+      "nombre": "Noche",
+      "horaInicio": "18:00",
+      "horaFin": "22:00",
+      "descripcion": "Turno nocturno"
+    }
+  ],
+  "horarios": [],
+  "faltas": [],
+  "vacaciones": [],
+  "notificacionesMedicas": [],
+  "auditoria": [
+    {
+      "id": "1d2963c3-f027-4aea-9cfd-b06d9020b7ed",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-09T13:57:22.826Z"
+    },
+    {
+      "id": "fe12aa44-6dab-4f94-8494-07ed29dd7c64",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal cerró sesión",
+      "ip": "::1",
+      "fecha": "2026-04-09T14:29:33.845Z"
+    },
+    {
+      "id": "9a7e3ccf-a003-4822-93a2-d48a6169c169",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-09T14:30:08.512Z"
+    },
+    {
+      "id": "5d3a3f13-c3ce-45c2-ab74-ef5bbf46ea77",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal cerró sesión",
+      "ip": "::1",
+      "fecha": "2026-04-09T14:30:29.924Z"
+    },
+    {
+      "id": "b72bc1b9-c326-4d01-aa0c-75b109ebd493",
+      "usuarioId": "rrhh-001",
+      "usuarioNombre": "Responsable de RRHH",
+      "accion": "LOGIN",
+      "detalle": "Usuario Responsable de RRHH inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-09T14:31:57.529Z"
+    },
+    {
+      "id": "e3a943c2-632b-4229-8ac4-14808224b918",
+      "usuarioId": "sistema",
+      "usuarioNombre": "Sistema",
+      "accion": "INTENTO_LOGIN_FALLIDO",
+      "detalle": "Intento fallido para admin@fundacion.com",
+      "ip": "::1",
+      "fecha": "2026-04-13T19:30:53.691Z"
+    },
+    {
+      "id": "148e4886-16b6-449f-a7a8-26fdf0a64bc0",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-13T19:31:07.003Z"
+    }
+  ]
+}

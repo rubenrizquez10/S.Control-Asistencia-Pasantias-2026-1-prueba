@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIBCI GUARICO - Sistema de Horarios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🏛️ SIBCI GUARICO</h1>
+                <p>Sistema de Control y Gestión de Horarios</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" required placeholder="correo@fundacion.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+                <div id="login-error" class="error-message" style="display: none;"></div>
+            </form>
+            <div class="login-footer">
+                <p>Credenciales de prueba:</p>
+                <small>Admin: admin@fundacion.com / admin123</small><br>
+                <small>RRHH: rrhh@fundacion.com / rrhh123</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-screen" class="app-screen" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h2>🏛️ SIBCI GUARICO</h2>
+                <span class="user-info" id="user-info"></span>
+            </div>
+            <div class="header-right">
+                <span class="user-role" id="user-role"></span>
+                <button onclick="logout()" class="btn btn-logout">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav" id="app-nav">
+            <!-- Navigation items will be populated based on role -->
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Dashboard -->
+            <section id="section-dashboard" class="section">
+                <h3>📊 Panel de Control</h3>
+                <div class="dashboard-grid" id="dashboard-stats"></div>
+                <div class="quick-actions" id="quick-actions"></div>
+            </section>
+
+            <!-- Horarios -->
+            <section id="section-horarios" class="section" style="display: none;">
+                <h3>📅 Gestión de Horarios</h3>
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <label>Desde:</label>
+                        <input type="date" id="filter-fecha-desde">
+                        <label>Hasta:</label>
+                        <input type="date" id="filter-fecha-hasta">
+                        <select id="filter-departamento">
+                            <option value="">Todos los departamentos</option>
+                        </select>
+                        <button onclick="cargarHorarios()" class="btn btn-secondary">Filtrar</button>
+                    </div>
+                </div>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button onclick="cambiarMes(-1)" class="btn btn-icon">◀</button>
+                        <h4 id="calendar-month-year"></h4>
+                        <button onclick="cambiarMes(1)" class="btn btn-icon">▶</button>
+                    </div>
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </div>
+                <div id="horarios-list" class="list-container"></div>
+                <div id="horarios-form-container" class="form-container" style="display: none;">
+                    <h4>Asignar Horario</h4>
+                    <form id="horario-form">
+                        <input type="hidden" id="horario-id">
+                        <div class="form-group">
+                            <label>Empleado:</label>
+                            <select id="horario-empleado" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Turno:</label>
+                            <select id="horario-turno" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha:</label>
+                            <input type="date" id="horario-fecha" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarHorario()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Faltas -->
+            <section id="section-faltas" class="section" style="display: none;">
+                <h3>❌ Control de Faltas</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioFalta()" class="btn btn-primary">+ Registrar Falta</button>
+                </div>
+                <div id="faltas-form-container" class="form-container" style="display: none;">
+                    <h4>Registrar Falta</h4>
+                    <form id="falta-form">
+                        <div class="form-group">
+                            <label>Empleado:</label>
+                            <select id="falta-empleado" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha:</label>
+                            <input type="date" id="falta-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo:</label>
+                            <select id="falta-tipo" required>
+                                <option value="inasistencia">Inasistencia</option>
+                                <option value="atraso">Atraso</option>
+                                <option value="salida_anticipada">Salida Anticipada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Motivo:</label>
+                            <textarea id="falta-motivo" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarFalta()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="faltas-list" class="list-container"></div>
+            </section>
+
+            <!-- Vacaciones -->
+            <section id="section-vacaciones" class="section" style="display: none;">
+                <h3>🏖️ Vacaciones</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioVacaciones()" class="btn btn-primary">+ Solicitar Vacaciones</button>
+                </div>
+                <div id="vacaciones-form-container" class="form-container" style="display: none;">
+                    <h4>Solicitar Vacaciones</h4>
+                    <form id="vacaciones-form">
+                        <div class="form-group">
+                            <label>Empleado:</label>
+                            <select id="vacaciones-empleado" required></select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Fecha Inicio:</label>
+                                <input type="date" id="vacaciones-fecha-inicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Fecha Fin:</label>
+                                <input type="date" id="vacaciones-fecha-fin" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Motivo:</label>
+                            <textarea id="vacaciones-motivo" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Aprobar</button>
+                            <button type="button" onclick="cancelarVacaciones()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="vacaciones-list" class="list-container"></div>
+            </section>
+
+            <!-- Notificaciones Médicas -->
+            <section id="section-notificaciones-medicas" class="section" style="display: none;">
+                <h3>🏥 Notificaciones Médicas</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioNotificacionMedica()" class="btn btn-primary">+ Registrar Incapacidad</button>
+                </div>
+                <div id="notificaciones-medicas-form-container" class="form-container" style="display: none;">
+                    <h4>Registrar Incapacidad Médica</h4>
+                    <form id="notificacion-medica-form">
+                        <div class="form-group">
+                            <label>Empleado:</label>
+                            <select id="notificacion-empleado" required></select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Fecha:</label>
+                                <input type="date" id="notificacion-fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Duración (días):</label>
+                                <input type="number" id="notificacion-duracion" min="1" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Incapacidad:</label>
+                            <select id="notificacion-tipo" required>
+                                <option value="enfermedad">Enfermedad</option>
+                                <option value="accidente">Accidente</option>
+                                <option value="cirugia">Cirugía</option>
+                                <option value="maternidad">Maternidad</option>
+                                <option value="paternidad">Paternidad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Médico:</label>
+                            <input type="text" id="notificacion-medico" placeholder="Nombre del médico">
+                        </div>
+                        <div class="form-group">
+                            <label>Observaciones:</label>
+                            <textarea id="notificacion-observaciones" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarNotificacionMedica()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="notificaciones-medicas-list" class="list-container"></div>
+            </section>
+
+            <!-- Empleados -->
+            <section id="section-empleados" class="section" style="display: none;">
+                <h3>👥 Gestión de Empleados</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioEmpleado()" class="btn btn-primary">+ Agregar Empleado</button>
+                    <input type="text" id="search-empleado" placeholder="Buscar empleado..." onkeyup="filtrarEmpleados()">
+                </div>
+                <div id="empleados-form-container" class="form-container" style="display: none;">
+                    <h4>Datos del Empleado</h4>
+                    <form id="empleado-form">
+                        <input type="hidden" id="empleado-id">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Completo:</label>
+                                <input type="text" id="empleado-nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Cédula:</label>
+                                <input type="text" id="empleado-cedula" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email:</label>
+                                <input type="email" id="empleado-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono:</label>
+                                <input type="text" id="empleado-telefono">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Departamento:</label>
+                                <select id="empleado-departamento" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Cargo:</label>
+                                <input type="text" id="empleado-cargo" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Contrato:</label>
+                            <select id="empleado-contrato" required>
+                                <option value="fijo">Fijo</option>
+                                <option value="contratado">Contratado</option>
+                                <option value="temporal">Temporal</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarEmpleado()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="empleados-list" class="list-container"></div>
+            </section>
+
+            <!-- Departamentos -->
+            <section id="section-departamentos" class="section" style="display: none;">
+                <h3>🏢 Departamentos</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioDepartamento()" class="btn btn-primary">+ Agregar Departamento</button>
+                </div>
+                <div id="departamentos-form-container" class="form-container" style="display: none;">
+                    <h4>Datos del Departamento</h4>
+                    <form id="departamento-form">
+                        <input type="hidden" id="departamento-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="departamento-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="departamento-descripcion" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarDepartamento()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="departamentos-list" class="list-container"></div>
+            </section>
+
+            <!-- Usuarios -->
+            <section id="section-usuarios" class="section" style="display: none;">
+                <h3>👤 Gestión de Usuarios</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioUsuario()" class="btn btn-primary">+ Agregar Usuario</button>
+                </div>
+                <div id="usuarios-form-container" class="form-container" style="display: none;">
+                    <h4>Datos del Usuario</h4>
+                    <form id="usuario-form">
+                        <input type="hidden" id="usuario-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="usuario-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="usuario-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña:</label>
+                            <input type="password" id="usuario-password" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Rol:</label>
+                                <select id="usuario-rol" required onchange="actualizarJerarquia()">
+                                    <option value="administrador">Administrador</option>
+                                    <option value="rrhh">RRHH</option>
+                                    <option value="jefe_departamento">Jefe de Departamento</option>
+                                    <option value="empleado">Empleado</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Jerarquía:</label>
+                                <input type="number" id="usuario-jerarquia" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group" id="usuario-departamento-group" style="display: none;">
+                            <label>Departamento:</label>
+                            <select id="usuario-departamento"></select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarUsuario()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="usuarios-list" class="list-container"></div>
+            </section>
+
+            <!-- Turnos -->
+            <section id="section-turnos" class="section" style="display: none;">
+                <h3>⏰ Turnos</h3>
+                <div class="toolbar">
+                    <button onclick="mostrarFormularioTurno()" class="btn btn-primary">+ Agregar Turno</button>
+                </div>
+                <div id="turnos-form-container" class="form-container" style="display: none;">
+                    <h4>Datos del Turno</h4>
+                    <form id="turno-form">
+                        <input type="hidden" id="turno-id">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="turno-nombre" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Hora Inicio:</label>
+                                <input type="time" id="turno-hora-inicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Hora Fin:</label>
+                                <input type="time" id="turno-hora-fin" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="turno-descripcion" rows="2"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" onclick="cancelarTurno()" class="btn btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="turnos-list" class="list-container"></div>
+            </section>
+
+            <!-- Reportes -->
+            <section id="section-reportes" class="section" style="display: none;">
+                <h3>📈 Reportes</h3>
+                <div class="report-filters">
+                    <div class="form-group">
+                        <label>Mes:</label>
+                        <select id="reporte-mes">
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Año:</label>
+                        <input type="number" id="reporte-anio" value="2026">
+                    </div>
+                    <div class="form-group">
+                        <label>Departamento:</label>
+                        <select id="reporte-departamento">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <button onclick="generarReporteAsistencia()" class="btn btn-primary">Generar Reporte</button>
+                </div>
+                <div id="reporte-asistencia-result" class="report-result"></div>
+                <div class="report-actions">
+                    <button onclick="exportarReporte()" class="btn btn-secondary">📥 Exportar a CSV</button>
+                    <button onclick="imprimirReporte()" class="btn btn-secondary">🖨️ Imprimir</button>
+                </div>
+            </section>
+
+            <!-- Auditoría -->
+            <section id="section-auditoria" class="section" style="display: none;">
+                <h3>🔍 Registro de Auditoría</h3>
+                <div class="audit-filters">
+                    <div class="form-group">
+                        <label>Desde:</label>
+                        <input type="date" id="audit-desde">
+                    </div>
+                    <div class="form-group">
+                        <label>Hasta:</label>
+                        <input type="date" id="audit-hasta">
+                    </div>
+                    <div class="form-group">
+                        <label>Acción:</label>
+                        <select id="audit-accion">
+                            <option value="">Todas</option>
+                            <option value="LOGIN">Login</option>
+                            <option value="LOGOUT">Logout</option>
+                            <option value="CREAR">Crear</option>
+                            <option value="ACTUALIZAR">Actualizar</option>
+                            <option value="ELIMINAR">Eliminar</option>
+                        </select>
+                    </div>
+                    <button onclick="cargarAuditoria()" class="btn btn-secondary">Filtrar</button>
+                </div>
+                <div id="auditoria-list" class="audit-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div id="calendar-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModal()">&times;</span>
+            <h3 id="modal-title">Horario del Día</h3>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
