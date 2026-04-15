@@ -81,6 +81,30 @@
       "tipoContrato": "fijo",
       "activo": true,
       "fechaIngreso": "2026-02-01T00:00:00.000Z"
+    },
+    {
+      "id": "emp-e1eb0eeb",
+      "nombre": "pepe ",
+      "cedula": "31526541",
+      "email": "rrtt@gmail.com",
+      "telefono": "04127574676",
+      "departamentoId": "dept-002",
+      "cargo": "pasante",
+      "tipoContrato": "fijo",
+      "activo": true,
+      "fechaIngreso": "2026-04-14T14:30:04.907Z"
+    },
+    {
+      "id": "emp-6e2c1821",
+      "nombre": "pepe ",
+      "cedula": "31526549",
+      "email": "rrtt@gmail.com",
+      "telefono": "04127574676",
+      "departamentoId": "dept-002",
+      "cargo": "pasante",
+      "tipoContrato": "temporal",
+      "activo": true,
+      "fechaIngreso": "2026-04-14T14:31:00.214Z"
     }
   ],
   "turnos": [
@@ -173,6 +197,51 @@
       "detalle": "Usuario Administrador Principal  inició sesión",
       "ip": "::1",
       "fecha": "2026-04-13T19:31:07.003Z"
+    },
+    {
+      "id": "d8741c15-acf5-41d4-ac9c-eaa4b78bb7d1",
+      "usuarioId": "sistema",
+      "usuarioNombre": "Sistema",
+      "accion": "INTENTO_LOGIN_FALLIDO",
+      "detalle": "Intento fallido para admin@fundacion.com",
+      "ip": "::1",
+      "fecha": "2026-04-13T20:56:33.937Z"
+    },
+    {
+      "id": "a717f765-b1fd-435d-b6bb-77e61c6ccbe6",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-13T20:56:50.664Z"
+    },
+    {
+      "id": "bb2a8e6f-889b-4f11-bf87-48b00daea143",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-14T14:28:22.622Z"
+    },
+    {
+      "id": "c0a77ca5-aaa8-496d-9fd4-b31514daea35",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "CREAR_EMPLEADO",
+      "detalle": "Creó empleado: pepe  (31526541)",
+      "ip": "::1",
+      "fecha": "2026-04-14T14:30:04.908Z"
+    },
+    {
+      "id": "753958c4-10d0-4bfb-8123-6c333e2107e6",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "CREAR_EMPLEADO",
+      "detalle": "Creó empleado: pepe  (31526549)",
+      "ip": "::1",
+      "fecha": "2026-04-14T14:31:00.216Z"
     }
   ]
 }

@@ -7,6 +7,17 @@ let currentUser = null;
 let currentMonth = new Date().getMonth();
 let currentYear = new Date().getFullYear();
 let datosReporte = [];
+let authToken = localStorage.getItem('authToken');
+
+// Interceptar todas las solicitudes fetch para enviar el token JWT
+const originalFetch = window.fetch;
+window.fetch = function(url, options = {}) {
+    if (authToken) {
+        options.headers = options.headers || {};
+        options.headers['Authorization'] = `Bearer ${authToken}`;
+    }
+    return originalFetch(url, options);
+};
 
 // ====================================
 // INICIALIZACIÓN
@@ -65,6 +76,10 @@ async function handleLogin(e) {
         const data = await response.json();
         
         if (response.ok) {
+            // Guardar token JWT
+            authToken = data.token;
+            localStorage.setItem('authToken', authToken);
+            
             currentUser = data.usuario;
             mostrarApp(data.usuario);
         } else {
@@ -83,6 +98,9 @@ async function logout() {
     } catch (error) {
         console.error('Error al cerrar sesión:', error);
     }
+    // Eliminar token JWT
+    authToken = null;
+    localStorage.removeItem('authToken');
     currentUser = null;
     mostrarLogin();
 }
@@ -146,15 +164,15 @@ function configurarNavegacion(rol) {
     
     // Departamentos - Admin
     if (rol === 'administrador') {
-        items.push({ id: 'departamentos', label: '🏢 Departamentos', section: 'departamentos' });
-        items.push({ id: 'usuarios', label: '👤 Usuarios', section: 'usuarios' });
-        items.push({ id: 'turnos', label: '⏰ Turnos', section: 'turnos' });
+        items.push({ id: 'departamentos', label: 'Departamentos', section: 'departamentos' });
+        items.push({ id: 'usuarios', label: 'Usuarios', section: 'usuarios' });
+        items.push({ id: 'turnos', label: ' Turnos', section: 'turnos' });
     }
     
     // Reportes - Admin y RRHH
     if (rol === 'administrador' || rol === 'rrhh') {
-        items.push({ id: 'reportes', label: '📈 Reportes', section: 'reportes' });
-        items.push({ id: 'auditoria', label: '🔍 Auditoría', section: 'auditoria' });
+        items.push({ id: 'reportes', label: 'Reportes', section: 'reportes' });
+        items.push({ id: 'auditoria', label: ' Auditoría', section: 'auditoria' });
     }
     
     nav.innerHTML = items.map(item => 

@@ -1,5 +1,10 @@
 const db = require('../config/database');
 const Usuario = require('../models/Usuario');
+const jwt = require('jsonwebtoken');
+
+// Clave secreta para firmar tokens JWT (en producción usar variable de entorno)
+const JWT_SECRET = 'sibci-guarico-2026-secret-key-jwt-123456789';
+const JWT_EXPIRES_IN = '24h';
 
 function getClientIP(req) {
     return req.headers['x-forwarded-for'] || req.connection.remoteAddress || req.socket.remoteAddress || req.ip;
@@ -40,6 +45,19 @@ async function login(req, res) {
         const passwordValido = await usuario.verifyPassword(password);
         
         if (passwordValido) {
+            // Generar token JWT
+            const tokenPayload = {
+                id: usuario.id,
+                nombre: usuario.nombre + ' ' + usuario.apellido,
+                email: usuario.email,
+                rol: usuario.rol,
+                jerarquia: usuario.jerarquia,
+                departamentoId: usuario.departamentoId
+            };
+            
+            const token = jwt.sign(tokenPayload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+            
+            // Mantener compatibilidad con session por ahora
             req.session.usuarioId = usuario.id;
             req.session.usuarioNombre = usuario.nombre + ' ' + usuario.apellido;
             req.session.usuarioRol = usuario.rol;
@@ -50,6 +68,8 @@ async function login(req, res) {
             
             res.json({
                 success: true,
+                token: token,
+                expiresIn: 86400, // 24 horas en segundos
                 usuario: usuario.toPublicJSON()
             });
         } else {

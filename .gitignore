@@ -1,0 +1,32 @@
+# ==============================================
+# ARCHIVOS IGNORADOS POR GIT
+# ==============================================
+
+# Variables de entorno (NUNCA SUBIR AL REPOSITORIO)
+.env
+.env.local
+.env.*.local
+
+# Base de datos
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/database.json.bak
+
+# Dependencias
+/node_modules
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos temporales
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Directorios de cache
+.cache/
