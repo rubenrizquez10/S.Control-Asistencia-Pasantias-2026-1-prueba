@@ -59,6 +59,24 @@
             <section id="section-dashboard" class="section">
                 <h3>📊 Panel de Control</h3>
                 <div class="dashboard-grid" id="dashboard-stats"></div>
+                
+                <!-- Resumen Personal Hoy -->
+                <div class="dashboard-section">
+                    <h4>👥 Personal Asignado Hoy</h4>
+                    <div class="toolbar">
+                        <div class="filter-group">
+                            <label>Filtrar por Departamento:</label>
+                            <select id="dashboard-filter-departamento" onchange="cargarDashboard()">
+                                <option value="">Todos los departamentos</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="today-summary" id="today-summary"></div>
+                    
+                    <div class="list-container" id="personal-hoy-list"></div>
+                </div>
+                
                 <div class="quick-actions" id="quick-actions"></div>
             </section>
 

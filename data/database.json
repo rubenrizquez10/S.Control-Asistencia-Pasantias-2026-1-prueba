@@ -242,6 +242,15 @@
       "detalle": "Creó empleado: pepe  (31526549)",
       "ip": "::1",
       "fecha": "2026-04-14T14:31:00.216Z"
+    },
+    {
+      "id": "7f64774c-7bce-4d24-8ed1-ccf6177718b5",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-16T14:34:07.973Z"
     }
   ]
 }

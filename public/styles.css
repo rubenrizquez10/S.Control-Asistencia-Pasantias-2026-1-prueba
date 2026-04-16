@@ -333,6 +333,52 @@ body {
 .stat-card.horarios .stat-value { color: var(--warning-color); }
 .stat-card.faltas .stat-value { color: var(--accent-color); }
 
+.dashboard-section {
+    background: var(--white);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.dashboard-section h4 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.today-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+    padding: 20px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.summary-icon {
+    font-size: 2.5em;
+}
+
+.summary-number {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.summary-label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
 .quick-actions {
     background: var(--white);
     padding: 20px;

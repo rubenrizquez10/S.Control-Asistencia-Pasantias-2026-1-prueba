@@ -241,13 +241,29 @@ function mostrarSeccion(seccionId) {
 
 async function cargarDashboard() {
     try {
-        const [empleados, departamentos, horarios, faltas] = await Promise.all([
+        const hoy = new Date().toISOString().split('T')[0];
+        const filtroDepartamento = document.getElementById('dashboard-filter-departamento').value;
+        
+        const [empleados, departamentos, horarios, faltas, horariosHoy] = await Promise.all([
             fetch('/api/empleados').then(r => r.json()),
             fetch('/api/departamentos').then(r => r.json()),
             fetch('/api/horarios').then(r => r.json()),
-            fetch('/api/faltas').then(r => r.json())
+            fetch('/api/faltas').then(r => r.json()),
+            fetch(`/api/horarios?fecha=${hoy}`).then(r => r.json())
         ]);
         
+        // Llenar filtro de departamentos
+        const selectDepto = document.getElementById('dashboard-filter-departamento');
+        selectDepto.innerHTML = `<option value="">Todos los departamentos</option>` + 
+            departamentos.map(d => `<option value="${d.id}" ${filtroDepartamento == d.id ? 'selected' : ''}>${d.nombre}</option>`).join('');
+        
+        // Filtrar horarios de hoy por departamento si se seleccionó
+        let personalHoy = horariosHoy;
+        if (filtroDepartamento) {
+            personalHoy = horariosHoy.filter(h => h.empleado && h.empleado.departamentoId == filtroDepartamento);
+        }
+        
+        // Estadísticas generales
         const stats = document.getElementById('dashboard-stats');
         stats.innerHTML = `
             <div class="stat-card empleados">
@@ -267,6 +283,54 @@ async function cargarDashboard() {
                 <div class="stat-value">${faltas.length}</div>
             </div>
         `;
+        
+        // Resumen personal hoy
+        const summary = document.getElementById('today-summary');
+        summary.innerHTML = `
+            <div class="summary-card">
+                <div class="summary-icon">✅</div>
+                <div>
+                    <div class="summary-number">${personalHoy.length}</div>
+                    <div class="summary-label">Personas asignadas hoy</div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon">📅</div>
+                <div>
+                    <div class="summary-number">${new Date().toLocaleDateString('es-VE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+                    <div class="summary-label">Fecha actual</div>
+                </div>
+            </div>
+        `;
+        
+        // Lista de personal hoy
+        const listaHoy = document.getElementById('personal-hoy-list');
+        if (personalHoy.length === 0) {
+            listaHoy.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No hay personal asignado para hoy</p>';
+        } else {
+            listaHoy.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #27ae60; color: white;">
+                            <th style="padding: 12px;">Empleado</th>
+                            <th style="padding: 12px;">Departamento</th>
+                            <th style="padding: 12px;">Turno</th>
+                            <th style="padding: 12px;">Horario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${personalHoy.map(h => `
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 10px;">${h.empleado?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${departamentos.find(d => d.id === h.empleado?.departamentoId)?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${h.turno?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${h.turno?.horaInicio || ''} - ${h.turno?.horaFin || ''}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
         
         // Acciones rápidas
         const quickActions = document.getElementById('quick-actions');
