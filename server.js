@@ -17,17 +17,21 @@ const session = require('express-session');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Configuración general
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use(session({
-    secret: 'sibci-guarico-secret-key-2026',
+    secret: process.env.SESSION_SECRET || 'sibci-guarico-secret-key-2026',
     resave: false,
     saveUninitialized: false,
-    cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }
+    cookie: { 
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 24 * 60 * 60 * 1000,
+        sameSite: 'lax'
+    }
 }));
 
 // Importar middlewares
@@ -96,8 +100,8 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Inicio del servidor
-app.listen(PORT, () => {
+// Inicio del servidor (Render requiere escuchar en interfaz 0.0.0.0 explicitamente)
+app.listen(PORT, '0.0.0.0', () => {
     console.log('========================================');
     console.log('  SISTEMA SIBCI GUARICO - MVC');
     console.log('  Servidor corriendo en http://localhost:' + PORT);
