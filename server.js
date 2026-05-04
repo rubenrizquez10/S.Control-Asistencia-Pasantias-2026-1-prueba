@@ -65,6 +65,7 @@ app.delete('/api/empleados/:id', verificarPermisos('administrador'), empleadoCon
 
 // Turnos Definidos
 app.get('/api/turnos', requireAuth, turnoController.listar);
+app.get('/api/turnos/:id', requireAuth, turnoController.obtener);
 app.post('/api/turnos', verificarPermisos('administrador'), turnoController.crear);
 app.put('/api/turnos/:id', verificarPermisos('administrador'), turnoController.actualizar);
 app.delete('/api/turnos/:id', verificarPermisos('administrador'), turnoController.eliminar);
@@ -90,7 +91,7 @@ app.post('/api/faltas', verificarPermisos('administrador', 'rrhh', 'jefe_departa
 app.get('/api/vacaciones', requireAuth, vacacionesController.listar);
 app.post('/api/vacaciones', verificarPermisos('administrador', 'rrhh'), vacacionesController.crear);
 
-// Ruta principal
+// Ruta principalnpp
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });

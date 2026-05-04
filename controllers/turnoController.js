@@ -14,6 +14,22 @@ async function listar(req, res) {
     }
 }
 
+// Obtener turno por ID
+async function obtener(req, res) {
+    try {
+        const turno = TurnoDefinido.findById(req.params.id);
+        
+        if (!turno) {
+            return res.status(404).json({ error: 'Turno no encontrado' });
+        }
+        
+        res.json(turno.toJSON());
+    } catch (error) {
+        console.error('Error:', error);
+        res.status(500).json({ error: 'Error interno' });
+    }
+}
+
 // Crear turno definido
 async function crear(req, res) {
     try {
@@ -82,6 +98,7 @@ async function eliminar(req, res) {
 
 module.exports = {
     listar,
+    obtener,
     crear,
     actualizar,
     eliminar

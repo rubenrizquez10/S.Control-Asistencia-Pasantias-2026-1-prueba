@@ -38,24 +38,27 @@ async function listar(req, res) {
 // Crear asignación de horario en calendario
 async function crear(req, res) {
     try {
-        const { idUsuario, idTurno, fecha, observaciones } = req.body;
+        const { empleadoId, turnoId, fecha, observaciones } = req.body;
         
         // Validar existencia de usuario y turno
-        const usuario = require('../models/Usuario').findById(idUsuario);
-        const turno = TurnoDefinido.findById(idTurno);
+        const usuario = require('../models/Usuario').findById(empleadoId);
+        const turno = TurnoDefinido.findById(turnoId);
         
         if (!usuario) return res.status(404).json({ error: 'Usuario no encontrado' });
         if (!turno) return res.status(404).json({ error: 'Turno no encontrado' });
         
-        // Verificar duplicado
-        if (CalendarioHorario.existeAsignacion(idUsuario, fecha)) {
+        // Verificar duplicado - compatible con ambos nombres de campo
+        if (CalendarioHorario.existeAsignacion(empleadoId, fecha) || CalendarioHorario.existeAsignacion(idUsuario, fecha)) {
             return res.status(400).json({ error: 'Ya existe un horario asignado para este usuario en esta fecha' });
         }
         
-        // Crear horario
+        // Crear horario - soportando todos los nombres de campos posibles
         const horario = new CalendarioHorario({
-            idUsuario,
-            idTurno,
+            idUsuario: empleadoId,
+            usuarioId: empleadoId,
+            empleadoId: empleadoId,
+            idTurno: turnoId,
+            turnoId: turnoId,
             fecha,
             observaciones,
             creadoPor: req.session.usuarioId

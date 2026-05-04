@@ -66,7 +66,7 @@
       "telefono": "0412-1234567",
       "departamentoId": "dept-003",
       "cargo": "Desarrollador",
-      "tipoContrato": "fijo",
+      "tipoContrato": "contratado",
       "activo": true,
       "fechaIngreso": "2026-01-15T00:00:00.000Z"
     },
@@ -91,7 +91,7 @@
       "departamentoId": "dept-002",
       "cargo": "pasante",
       "tipoContrato": "fijo",
-      "activo": true,
+      "activo": false,
       "fechaIngreso": "2026-04-14T14:30:04.907Z"
     },
     {
@@ -128,11 +128,41 @@
       "horaInicio": "18:00",
       "horaFin": "22:00",
       "descripcion": "Turno nocturno"
+    },
+    {
+      "id": "turno-1776360880014",
+      "nombre": "noche ",
+      "horaInicio": "01:33",
+      "horaFin": "03:34",
+      "descripcion": "madrugando",
+      "activo": true,
+      "fechaCreacion": "2026-04-16T17:34:40.013Z"
     }
   ],
   "horarios": [],
-  "faltas": [],
-  "vacaciones": [],
+  "faltas": [
+    {
+      "id": "falta-b0dcd2ea",
+      "empleadoId": "emp-002",
+      "fecha": "2026-05-21",
+      "motivo": "",
+      "tipo": "inasistencia",
+      "registradaPor": "admin-001",
+      "fechaRegistro": "2026-04-16T17:28:19.400Z"
+    }
+  ],
+  "vacaciones": [
+    {
+      "id": "vac-ab2d69db",
+      "empleadoId": "emp-001",
+      "fechaInicio": "2026-05-04",
+      "fechaFin": "2026-06-04",
+      "motivo": "Vacaciones anuales",
+      "estado": "aprobada",
+      "aprobadaPor": "admin-001",
+      "fechaAprobacion": "2026-04-16T17:22:25.087Z"
+    }
+  ],
   "notificacionesMedicas": [],
   "auditoria": [
     {
@@ -251,6 +281,96 @@
       "detalle": "Usuario Administrador Principal  inició sesión",
       "ip": "::1",
       "fecha": "2026-04-16T14:34:07.973Z"
+    },
+    {
+      "id": "374fe95b-affb-4676-826e-12e2aa177aff",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "::1",
+      "fecha": "2026-04-16T17:21:49.536Z"
+    },
+    {
+      "id": "da6eaa4b-57c0-4829-a17e-dd5a590c3850",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-16T17:21:54.348Z"
+    },
+    {
+      "id": "e7653b20-c5af-4669-a471-a43315d77989",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "APROBAR_VACACIONES",
+      "detalle": "Aprobó vacaciones para Juan Pérez del 2026-05-04 al 2026-06-04",
+      "ip": "::1",
+      "fecha": "2026-04-16T17:22:25.089Z"
+    },
+    {
+      "id": "515bdb0c-6bde-4498-b3e5-c11939524d4b",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "REGISTRAR_FALTA",
+      "detalle": "Registró falta para María López el 2026-05-21",
+      "ip": "::1",
+      "fecha": "2026-04-16T17:28:19.401Z"
+    },
+    {
+      "id": "1a394405-e50b-4e0a-a225-ccd3fd2d7a12",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "CREAR_TURNO",
+      "detalle": "Creó turno definido: noche  (01:33 - 03:34)",
+      "ip": "::1",
+      "fecha": "2026-04-16T17:34:40.176Z"
+    },
+    {
+      "id": "8377cf9b-a3c2-421f-b1fe-1bd6eeaf9939",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "ACTUALIZAR_EMPLEADO",
+      "detalle": "Actualizó empleado: Juan Pérez",
+      "ip": "::1",
+      "fecha": "2026-04-16T17:38:54.478Z"
+    },
+    {
+      "id": "53287833-bd04-4831-82dd-3da38d96faff",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-04-20T15:18:02.903Z"
+    },
+    {
+      "id": "9a73d0ee-41fc-4e11-963e-16480abd2a5a",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "ELIMINAR_EMPLEADO",
+      "detalle": "Eliminó empleado: pepe ",
+      "ip": "::1",
+      "fecha": "2026-04-20T15:46:53.172Z"
+    },
+    {
+      "id": "179a7f53-f2a9-4e78-9f9c-485f2f6ebbbe",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "::1",
+      "fecha": "2026-05-04T01:53:31.336Z"
+    },
+    {
+      "id": "cf0b1dd9-3e56-42af-93f2-32f13f0f36d7",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "::1",
+      "fecha": "2026-05-04T01:54:55.938Z"
     }
   ]
 }

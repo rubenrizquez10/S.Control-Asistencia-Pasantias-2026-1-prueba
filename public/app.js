@@ -1,4 +1,4 @@
-// ====================================
+﻿// ====================================
 // SIBCI GUARICO - Sistema de Horarios
 // JavaScript Application
 // ====================================
@@ -83,12 +83,13 @@ async function handleLogin(e) {
             currentUser = data.usuario;
             mostrarApp(data.usuario);
         } else {
-            errorDiv.textContent = data.error || 'Error al iniciar sesión';
-            errorDiv.style.display = 'block';
+            const msg = data.error || 'Error al iniciar sesión';
+            errorDiv.querySelector('span').textContent = msg;
+            errorDiv.style.display = 'flex';
         }
     } catch (error) {
-        errorDiv.textContent = 'Error de conexión';
-        errorDiv.style.display = 'block';
+        errorDiv.querySelector('span').textContent = 'Error de conexión';
+        errorDiv.style.display = 'flex';
     }
 }
 
@@ -267,20 +268,32 @@ async function cargarDashboard() {
         const stats = document.getElementById('dashboard-stats');
         stats.innerHTML = `
             <div class="stat-card empleados">
-                <h4>Total Empleados</h4>
-                <div class="stat-value">${empleados.length}</div>
+                <div class="stat-card-icon">👥</div>
+                <div class="stat-card-body">
+                    <h4>Total Empleados</h4>
+                    <div class="stat-value">${empleados.length}</div>
+                </div>
             </div>
             <div class="stat-card departamentos">
-                <h4>Departamentos</h4>
-                <div class="stat-value">${departamentos.length}</div>
+                <div class="stat-card-icon">🏢</div>
+                <div class="stat-card-body">
+                    <h4>Departamentos</h4>
+                    <div class="stat-value">${departamentos.length}</div>
+                </div>
             </div>
             <div class="stat-card horarios">
-                <h4>Horarios Asignados</h4>
-                <div class="stat-value">${horarios.length}</div>
+                <div class="stat-card-icon">📅</div>
+                <div class="stat-card-body">
+                    <h4>Horarios Asignados</h4>
+                    <div class="stat-value">${horarios.length}</div>
+                </div>
             </div>
             <div class="stat-card faltas">
-                <h4>Faltas Registradas</h4>
-                <div class="stat-value">${faltas.length}</div>
+                <div class="stat-card-icon">⚠️</div>
+                <div class="stat-card-body">
+                    <h4>Faltas Registradas</h4>
+                    <div class="stat-value">${faltas.length}</div>
+                </div>
             </div>
         `;
         
@@ -306,12 +319,12 @@ async function cargarDashboard() {
         // Lista de personal hoy
         const listaHoy = document.getElementById('personal-hoy-list');
         if (personalHoy.length === 0) {
-            listaHoy.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No hay personal asignado para hoy</p>';
+            listaHoy.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>No hay personal asignado para hoy</p></div>';
         } else {
             listaHoy.innerHTML = `
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: #27ae60; color: white;">
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                             <th style="padding: 12px;">Empleado</th>
                             <th style="padding: 12px;">Departamento</th>
                             <th style="padding: 12px;">Turno</th>
@@ -447,7 +460,7 @@ async function mostrarHorarioDia(fecha) {
             modalContent.innerHTML = `
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: #1a5276; color: white;">
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                             <th style="padding: 10px;">Empleado</th>
                             <th style="padding: 10px;">Turno</th>
                             <th style="padding: 10px;">Horario</th>
@@ -507,7 +520,7 @@ async function cargarHorarios() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Fecha</th>
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Departamento</th>
@@ -540,6 +553,7 @@ async function cargarHorarios() {
 }
 
 function mostrarFormularioHorario() {
+    mostrarSeccion('horarios');
     document.getElementById('horarios-form-container').style.display = 'block';
     document.getElementById('horario-id').value = '';
     document.getElementById('horario-form').reset();
@@ -619,7 +633,7 @@ async function cargarFaltas() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Fecha</th>
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Tipo</th>
@@ -702,7 +716,7 @@ async function cargarVacaciones() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Fecha Inicio</th>
                         <th style="padding: 12px;">Fecha Fin</th>
@@ -787,7 +801,7 @@ async function cargarNotificacionesMedicas() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Fecha</th>
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Tipo</th>
@@ -874,7 +888,7 @@ async function cargarEmpleados() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Nombre</th>
                         <th style="padding: 12px;">Cédula</th>
                         <th style="padding: 12px;">Email</th>
@@ -893,6 +907,7 @@ async function cargarEmpleados() {
                             <td style="padding: 10px;">${e.cargo}</td>
                             <td style="padding: 10px;">
                                 <button class="btn btn-secondary btn-sm" onclick="editarEmpleado('${e.id}')">Editar</button>
+                                <button class="btn btn-danger btn-sm" onclick="eliminarEmpleado('${e.id}')">Eliminar</button>
                             </td>
                         </tr>
                     `).join('')}
@@ -971,6 +986,59 @@ async function handleEmpleadoSubmit(e) {
     }
 }
 
+async function eliminarEmpleado(id) {
+    if (!confirm('¿Está seguro de eliminar este empleado?')) return;
+    
+    try {
+        const response = await fetch(`/api/empleados/${id}`, { method: 'DELETE' });
+        if (response.ok) {
+            alert('Empleado eliminado correctamente');
+            cargarEmpleados();
+        } else {
+            const error = await response.json();
+            alert(error.error || 'Error al eliminar empleado');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error de conexión');
+    }
+}
+
+async function editarTurno(id) {
+    try {
+        const response = await fetch(`/api/turnos/${id}`);
+        const turno = await response.json();
+        
+        document.getElementById('turno-id').value = turno.id;
+        document.getElementById('turno-nombre').value = turno.nombre;
+        document.getElementById('turno-hora-inicio').value = turno.horaInicio;
+        document.getElementById('turno-hora-fin').value = turno.horaFin;
+        document.getElementById('turno-descripcion').value = turno.descripcion || '';
+        
+        document.getElementById('turnos-form-container').style.display = 'block';
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+async function eliminarTurno(id) {
+    if (!confirm('¿Está seguro de eliminar este turno?')) return;
+    
+    try {
+        const response = await fetch(`/api/turnos/${id}`, { method: 'DELETE' });
+        if (response.ok) {
+            alert('Turno eliminado correctamente');
+            cargarTurnos();
+        } else {
+            const error = await response.json();
+            alert(error.error || 'Error al eliminar turno');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Error de conexión');
+    }
+}
+
 function filtrarEmpleados() {
     // Implementar búsqueda
 }
@@ -987,7 +1055,7 @@ async function cargarDepartamentos() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Nombre</th>
                         <th style="padding: 12px;">Descripción</th>
                     </tr>
@@ -1065,7 +1133,7 @@ async function cargarUsuarios() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Nombre</th>
                         <th style="padding: 12px;">Email</th>
                         <th style="padding: 12px;">Rol</th>
@@ -1166,7 +1234,7 @@ async function cargarTurnos() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Nombre</th>
                         <th style="padding: 12px;">Hora Inicio</th>
                         <th style="padding: 12px;">Hora Fin</th>
@@ -1180,6 +1248,10 @@ async function cargarTurnos() {
                             <td style="padding: 10px;">${t.horaInicio}</td>
                             <td style="padding: 10px;">${t.horaFin}</td>
                             <td style="padding: 10px;">${t.descripcion || '-'}</td>
+                            <td style="padding: 10px;">
+                                <button class="btn btn-secondary btn-sm" onclick="editarTurno('${t.id}')">Editar</button>
+                                <button class="btn btn-danger btn-sm" onclick="eliminarTurno('${t.id}')">Eliminar</button>
+                            </td>
                         </tr>
                     `).join('')}
                 </tbody>
@@ -1203,6 +1275,7 @@ function cancelarTurno() {
 async function handleTurnoSubmit(e) {
     e.preventDefault();
     
+    const id = document.getElementById('turno-id').value;
     const data = {
         nombre: document.getElementById('turno-nombre').value,
         horaInicio: document.getElementById('turno-hora-inicio').value,
@@ -1211,14 +1284,17 @@ async function handleTurnoSubmit(e) {
     };
     
     try {
-        const response = await fetch('/api/turnos', {
-            method: 'POST',
+        const url = id ? `/api/turnos/${id}` : '/api/turnos';
+        const method = id ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+            method,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
         
         if (response.ok) {
-            alert('Turno creado');
+            alert(id ? 'Turno actualizado correctamente' : 'Turno creado');
             cancelarTurno();
             cargarTurnos();
         } else {
@@ -1265,7 +1341,7 @@ async function generarReporteAsistencia() {
             <h4>Reporte de Asistencia - ${meses[mes - 1]} ${anio}</h4>
             <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
                 <thead>
-                    <tr style="background: #1a5276; color: white;">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Departamento</th>
                         <th style="padding: 12px;">Días Laborados</th>
