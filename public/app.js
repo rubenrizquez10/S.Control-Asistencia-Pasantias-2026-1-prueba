@@ -144,36 +144,36 @@ function configurarNavegacion(rol) {
     let items = [];
     
     // Todos pueden ver dashboard
-    items.push({ id: 'dashboard', label: '📊 Dashboard', section: 'dashboard' });
+    items.push({ id: 'dashboard', label: '<i class="bi bi-grid-1x2-fill"></i> Dashboard', section: 'dashboard' });
     
     // Horarios para todos
-    items.push({ id: 'horarios', label: '📅 Horarios', section: 'horarios' });
+    items.push({ id: 'horarios', label: '<i class="bi bi-calendar3"></i> Horarios', section: 'horarios' });
     
     // Faltas para todos
-    items.push({ id: 'faltas', label: '❌ Faltas', section: 'faltas' });
+    items.push({ id: 'faltas', label: '<i class="bi bi-x-octagon"></i> Faltas', section: 'faltas' });
     
     // Vacaciones
-    items.push({ id: 'vacaciones', label: '🏖️ Vacaciones', section: 'vacaciones' });
+    items.push({ id: 'vacaciones', label: '<i class="bi bi-sun"></i> Vacaciones', section: 'vacaciones' });
     
     // Notificaciones médicas
-    items.push({ id: 'notificaciones-medicas', label: '🏥 Incapacidades', section: 'notificaciones-medicas' });
+    items.push({ id: 'notificaciones-medicas', label: '<i class="bi bi-hospital"></i> Incapacidades', section: 'notificaciones-medicas' });
     
     // Empleados - Admin y RRHH
     if (rol === 'administrador' || rol === 'rrhh') {
-        items.push({ id: 'empleados', label: '👥 Empleados', section: 'empleados' });
+        items.push({ id: 'empleados', label: '<i class="bi bi-people-fill"></i> Empleados', section: 'empleados' });
     }
     
     // Departamentos - Admin
     if (rol === 'administrador') {
-        items.push({ id: 'departamentos', label: 'Departamentos', section: 'departamentos' });
-        items.push({ id: 'usuarios', label: 'Usuarios', section: 'usuarios' });
-        items.push({ id: 'turnos', label: ' Turnos', section: 'turnos' });
+        items.push({ id: 'departamentos', label: '<i class="bi bi-building"></i> Departamentos', section: 'departamentos' });
+        items.push({ id: 'usuarios', label: '<i class="bi bi-person-gear"></i> Usuarios', section: 'usuarios' });
+        items.push({ id: 'turnos', label: '<i class="bi bi-clock-history"></i> Turnos', section: 'turnos' });
     }
     
     // Reportes - Admin y RRHH
     if (rol === 'administrador' || rol === 'rrhh') {
-        items.push({ id: 'reportes', label: 'Reportes', section: 'reportes' });
-        items.push({ id: 'auditoria', label: ' Auditoría', section: 'auditoria' });
+        items.push({ id: 'reportes', label: '<i class="bi bi-file-earmark-bar-graph"></i> Reportes', section: 'reportes' });
+        items.push({ id: 'auditoria', label: '<i class="bi bi-clipboard2-data"></i> Auditoría', section: 'auditoria' });
     }
     
     nav.innerHTML = items.map(item => 
@@ -268,28 +268,28 @@ async function cargarDashboard() {
         const stats = document.getElementById('dashboard-stats');
         stats.innerHTML = `
             <div class="stat-card empleados">
-                <div class="stat-card-icon">👥</div>
+                <div class="stat-card-icon"><i class="bi bi-people-fill"></i></div>
                 <div class="stat-card-body">
                     <h4>Total Empleados</h4>
                     <div class="stat-value">${empleados.length}</div>
                 </div>
             </div>
             <div class="stat-card departamentos">
-                <div class="stat-card-icon">🏢</div>
+                <div class="stat-card-icon"><i class="bi bi-building"></i></div>
                 <div class="stat-card-body">
                     <h4>Departamentos</h4>
                     <div class="stat-value">${departamentos.length}</div>
                 </div>
             </div>
             <div class="stat-card horarios">
-                <div class="stat-card-icon">📅</div>
+                <div class="stat-card-icon"><i class="bi bi-calendar-check"></i></div>
                 <div class="stat-card-body">
                     <h4>Horarios Asignados</h4>
                     <div class="stat-value">${horarios.length}</div>
                 </div>
             </div>
             <div class="stat-card faltas">
-                <div class="stat-card-icon">⚠️</div>
+                <div class="stat-card-icon"><i class="bi bi-exclamation-triangle"></i></div>
                 <div class="stat-card-body">
                     <h4>Faltas Registradas</h4>
                     <div class="stat-value">${faltas.length}</div>
@@ -301,14 +301,14 @@ async function cargarDashboard() {
         const summary = document.getElementById('today-summary');
         summary.innerHTML = `
             <div class="summary-card">
-                <div class="summary-icon">✅</div>
+                <div class="summary-icon"><i class="bi bi-check-circle-fill"></i></div>
                 <div>
                     <div class="summary-number">${personalHoy.length}</div>
                     <div class="summary-label">Personas asignadas hoy</div>
                 </div>
             </div>
             <div class="summary-card">
-                <div class="summary-icon">📅</div>
+                <div class="summary-icon"><i class="bi bi-calendar-date"></i></div>
                 <div>
                     <div class="summary-number">${new Date().toLocaleDateString('es-VE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
                     <div class="summary-label">Fecha actual</div>
@@ -319,12 +319,12 @@ async function cargarDashboard() {
         // Lista de personal hoy
         const listaHoy = document.getElementById('personal-hoy-list');
         if (personalHoy.length === 0) {
-            listaHoy.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>No hay personal asignado para hoy</p></div>';
+            listaHoy.innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="bi bi-inbox"></i></div><p>No hay personal asignado para hoy</p></div>';
         } else {
             listaHoy.innerHTML = `
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
                             <th style="padding: 12px;">Empleado</th>
                             <th style="padding: 12px;">Departamento</th>
                             <th style="padding: 12px;">Turno</th>
@@ -333,7 +333,7 @@ async function cargarDashboard() {
                     </thead>
                     <tbody>
                         ${personalHoy.map(h => `
-                            <tr style="border-bottom: 1px solid #eee;">
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
                                 <td style="padding: 10px;">${h.empleado?.nombre || 'N/A'}</td>
                                 <td style="padding: 10px;">${departamentos.find(d => d.id === h.empleado?.departamentoId)?.nombre || 'N/A'}</td>
                                 <td style="padding: 10px;">${h.turno?.nombre || 'N/A'}</td>
@@ -460,7 +460,7 @@ async function mostrarHorarioDia(fecha) {
             modalContent.innerHTML = `
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
-                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
                             <th style="padding: 10px;">Empleado</th>
                             <th style="padding: 10px;">Turno</th>
                             <th style="padding: 10px;">Horario</th>
@@ -468,7 +468,7 @@ async function mostrarHorarioDia(fecha) {
                     </thead>
                     <tbody>
                         ${horarios.map(h => `
-                            <tr style="border-bottom: 1px solid #eee;">
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
                                 <td style="padding: 10px;">${h.empleado?.nombre || 'N/A'}</td>
                                 <td style="padding: 10px;">${h.turno?.nombre || 'N/A'}</td>
                                 <td style="padding: 10px;">${h.turno?.horaInicio || ''} - ${h.turno?.horaFin || ''}</td>
@@ -520,7 +520,7 @@ async function cargarHorarios() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
                         <th style="padding: 12px;">Fecha</th>
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Departamento</th>
@@ -531,7 +531,7 @@ async function cargarHorarios() {
                 </thead>
                 <tbody>
                     ${horarios.map(h => `
-                        <tr style="border-bottom: 1px solid #eee;">
+                        <tr style="border-bottom: 1px solid #eee; text-align: center;">
                             <td style="padding: 10px;">${formatearFecha(h.fecha)}</td>
                             <td style="padding: 10px;">${h.empleado?.nombre || 'N/A'}</td>
                             <td style="padding: 10px;">${h.departamento?.nombre || 'N/A'}</td>
@@ -618,40 +618,60 @@ async function eliminarHorario(id) {
 
 async function cargarFaltas() {
     try {
-        const [faltas, empleados] = await Promise.all([
+        const [faltas, empleados, departamentos] = await Promise.all([
             fetch('/api/faltas').then(r => r.json()),
-            fetch('/api/empleados').then(r => r.json())
+            fetch('/api/empleados').then(r => r.json()),
+            fetch('/api/departamentos').then(r => r.json())
         ]);
         
-        // Llenar select
+        // Llenar filtro de departamentos
+        const selectDepto = document.getElementById('faltas-filter-departamento');
+        const filtroDepartamento = selectDepto.value;
+        selectDepto.innerHTML = `<option value="">Todos los departamentos</option>` + 
+            departamentos.map(d => `<option value="${d.id}" ${filtroDepartamento == d.id ? 'selected' : ''}>${d.nombre}</option>`).join('');
+        
+        // Llenar select de empleado en formulario
         const selectEmpleado = document.getElementById('falta-empleado');
         selectEmpleado.innerHTML = `<option value="">Seleccionar empleado</option>` + 
             empleados.map(e => `<option value="${e.id}">${e.nombre} - ${e.cedula}</option>`).join('');
         
+        // Filtrar faltas por departamento
+        let faltasFiltradas = faltas;
+        if (filtroDepartamento) {
+            const empleadosDepto = empleados.filter(e => e.departamentoId == filtroDepartamento).map(e => e.id);
+            faltasFiltradas = faltas.filter(f => f.empleado && empleadosDepto.includes(f.empleado.id));
+        }
+        
         // Mostrar lista
         const lista = document.getElementById('faltas-list');
-        lista.innerHTML = `
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Fecha</th>
-                        <th style="padding: 12px;">Empleado</th>
-                        <th style="padding: 12px;">Tipo</th>
-                        <th style="padding: 12px;">Motivo</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${faltas.map(f => `
-                        <tr style="border-bottom: 1px solid #eee;">
-                            <td style="padding: 10px;">${formatearFecha(f.fecha)}</td>
-                            <td style="padding: 10px;">${f.empleado?.nombre || 'N/A'}</td>
-                            <td style="padding: 10px;"><span class="badge badge-danger">${f.tipo}</span></td>
-                            <td style="padding: 10px;">${f.motivo || '-'}</td>
+        if (faltasFiltradas.length === 0) {
+            lista.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>No hay faltas registradas</p></div>';
+        } else {
+            lista.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                            <th style="padding: 12px;">Fecha</th>
+                            <th style="padding: 12px;">Empleado</th>
+                            <th style="padding: 12px;">Departamento</th>
+                            <th style="padding: 12px;">Tipo</th>
+                            <th style="padding: 12px;">Motivo</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
+                    </thead>
+                    <tbody>
+                        ${faltasFiltradas.map(f => `
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                                <td style="padding: 10px;">${formatearFecha(f.fecha)}</td>
+                                <td style="padding: 10px;">${f.empleado?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${f.empleado?.departamento?.nombre || '-'}</td>
+                                <td style="padding: 10px;"><span class="badge badge-danger">${f.tipo}</span></td>
+                                <td style="padding: 10px;">${f.motivo || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
     } catch (error) {
         console.error('Error:', error);
     }
@@ -701,42 +721,62 @@ async function handleFaltaSubmit(e) {
 
 async function cargarVacaciones() {
     try {
-        const [vacaciones, empleados] = await Promise.all([
+        const [vacaciones, empleados, departamentos] = await Promise.all([
             fetch('/api/vacaciones').then(r => r.json()),
-            fetch('/api/empleados').then(r => r.json())
+            fetch('/api/empleados').then(r => r.json()),
+            fetch('/api/departamentos').then(r => r.json())
         ]);
         
-        // Llenar select
+        // Llenar filtro de departamentos
+        const selectDepto = document.getElementById('vacaciones-filter-departamento');
+        const filtroDepartamento = selectDepto.value;
+        selectDepto.innerHTML = `<option value="">Todos los departamentos</option>` + 
+            departamentos.map(d => `<option value="${d.id}" ${filtroDepartamento == d.id ? 'selected' : ''}>${d.nombre}</option>`).join('');
+        
+        // Llenar select de empleado en formulario
         const selectEmpleado = document.getElementById('vacaciones-empleado');
         selectEmpleado.innerHTML = `<option value="">Seleccionar empleado</option>` + 
             empleados.map(e => `<option value="${e.id}">${e.nombre} - ${e.cedula}</option>`).join('');
         
+        // Filtrar vacaciones por departamento
+        let vacacionesFiltradas = vacaciones;
+        if (filtroDepartamento) {
+            const empleadosDepto = empleados.filter(e => e.departamentoId == filtroDepartamento).map(e => e.id);
+            vacacionesFiltradas = vacaciones.filter(v => v.empleado && empleadosDepto.includes(v.empleado.id));
+        }
+        
         // Mostrar lista
         const lista = document.getElementById('vacaciones-list');
-        lista.innerHTML = `
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Empleado</th>
-                        <th style="padding: 12px;">Fecha Inicio</th>
-                        <th style="padding: 12px;">Fecha Fin</th>
-                        <th style="padding: 12px;">Estado</th>
-                        <th style="padding: 12px;">Motivo</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${vacaciones.map(v => `
-                        <tr style="border-bottom: 1px solid #eee;">
-                            <td style="padding: 10px;">${v.empleado?.nombre || 'N/A'}</td>
-                            <td style="padding: 10px;">${formatearFecha(v.fechaInicio)}</td>
-                            <td style="padding: 10px;">${formatearFecha(v.fechaFin)}</td>
-                            <td style="padding: 10px;"><span class="badge badge-success">${v.estado}</span></td>
-                            <td style="padding: 10px;">${v.motivo || '-'}</td>
+        if (vacacionesFiltradas.length === 0) {
+            lista.innerHTML = '<div class="empty-state"><div class="empty-icon">🏖️</div><p>No hay vacaciones registradas</p></div>';
+        } else {
+            lista.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                            <th style="padding: 12px;">Empleado</th>
+                            <th style="padding: 12px;">Departamento</th>
+                            <th style="padding: 12px;">Fecha Inicio</th>
+                            <th style="padding: 12px;">Fecha Fin</th>
+                            <th style="padding: 12px;">Estado</th>
+                            <th style="padding: 12px;">Motivo</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
+                    </thead>
+                    <tbody>
+                        ${vacacionesFiltradas.map(v => `
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                                <td style="padding: 10px;">${v.empleado?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${v.empleado?.departamento?.nombre || '-'}</td>
+                                <td style="padding: 10px;">${formatearFecha(v.fechaInicio)}</td>
+                                <td style="padding: 10px;">${formatearFecha(v.fechaFin)}</td>
+                                <td style="padding: 10px;"><span class="badge badge-success">${v.estado}</span></td>
+                                <td style="padding: 10px;">${v.motivo || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
     } catch (error) {
         console.error('Error:', error);
     }
@@ -786,42 +826,62 @@ async function handleVacacionesSubmit(e) {
 
 async function cargarNotificacionesMedicas() {
     try {
-        const [notificaciones, empleados] = await Promise.all([
+        const [notificaciones, empleados, departamentos] = await Promise.all([
             fetch('/api/notificaciones-medicas').then(r => r.json()),
-            fetch('/api/empleados').then(r => r.json())
+            fetch('/api/empleados').then(r => r.json()),
+            fetch('/api/departamentos').then(r => r.json())
         ]);
         
-        // Llenar select
+        // Llenar filtro de departamentos
+        const selectDepto = document.getElementById('notificaciones-filter-departamento');
+        const filtroDepartamento = selectDepto.value;
+        selectDepto.innerHTML = `<option value="">Todos los departamentos</option>` + 
+            departamentos.map(d => `<option value="${d.id}" ${filtroDepartamento == d.id ? 'selected' : ''}>${d.nombre}</option>`).join('');
+        
+        // Llenar select de empleado en formulario
         const selectEmpleado = document.getElementById('notificacion-empleado');
         selectEmpleado.innerHTML = `<option value="">Seleccionar empleado</option>` + 
             empleados.map(e => `<option value="${e.id}">${e.nombre} - ${e.cedula}</option>`).join('');
         
+        // Filtrar notificaciones por departamento
+        let notificacionesFiltradas = notificaciones;
+        if (filtroDepartamento) {
+            const empleadosDepto = empleados.filter(e => e.departamentoId == filtroDepartamento).map(e => e.id);
+            notificacionesFiltradas = notificaciones.filter(n => n.empleado && empleadosDepto.includes(n.empleado.id));
+        }
+        
         // Mostrar lista
         const lista = document.getElementById('notificaciones-medicas-list');
-        lista.innerHTML = `
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Fecha</th>
-                        <th style="padding: 12px;">Empleado</th>
-                        <th style="padding: 12px;">Tipo</th>
-                        <th style="padding: 12px;">Duración</th>
-                        <th style="padding: 12px;">Médico</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${notificaciones.map(n => `
-                        <tr style="border-bottom: 1px solid #eee;">
-                            <td style="padding: 10px;">${formatearFecha(n.fecha)}</td>
-                            <td style="padding: 10px;">${n.empleado?.nombre || 'N/A'}</td>
-                            <td style="padding: 10px;"><span class="badge badge-info">${n.tipoIncapacidad}</span></td>
-                            <td style="padding: 10px;">${n.duracion} días</td>
-                            <td style="padding: 10px;">${n.medico || '-'}</td>
+        if (notificacionesFiltradas.length === 0) {
+            lista.innerHTML = '<div class="empty-state"><div class="empty-icon">🏥</div><p>No hay incapacidades registradas</p></div>';
+        } else {
+            lista.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                            <th style="padding: 12px;">Fecha</th>
+                            <th style="padding: 12px;">Empleado</th>
+                            <th style="padding: 12px;">Departamento</th>
+                            <th style="padding: 12px;">Tipo</th>
+                            <th style="padding: 12px;">Duración</th>
+                            <th style="padding: 12px;">Médico</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
+                    </thead>
+                    <tbody>
+                        ${notificacionesFiltradas.map(n => `
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                                <td style="padding: 10px;">${formatearFecha(n.fecha)}</td>
+                                <td style="padding: 10px;">${n.empleado?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${n.empleado?.departamento?.nombre || '-'}</td>
+                                <td style="padding: 10px;"><span class="badge badge-info">${n.tipoIncapacidad}</span></td>
+                                <td style="padding: 10px;">${n.duracion} días</td>
+                                <td style="padding: 10px;">${n.medico || '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
     } catch (error) {
         console.error('Error:', error);
     }
@@ -878,42 +938,68 @@ async function cargarEmpleados() {
             fetch('/api/departamentos').then(r => r.json())
         ]);
         
+        // Llenar filtro de departamentos en toolbar
+        const filterDepto = document.getElementById('empleados-filter-departamento');
+        const filtroDepartamento = filterDepto.value;
+        filterDepto.innerHTML = `<option value="">Todos los departamentos</option>` + 
+            departamentos.map(d => `<option value="${d.id}" ${filtroDepartamento == d.id ? 'selected' : ''}>${d.nombre}</option>`).join('');
+        
         // Llenar select en formulario
         const selectDepto = document.getElementById('empleado-departamento');
         selectDepto.innerHTML = `<option value="">Seleccionar departamento</option>` + 
             departamentos.map(d => `<option value="${d.id}">${d.nombre}</option>`).join('');
         
+        // Filtrar empleados por departamento
+        let empleadosFiltrados = empleados;
+        if (filtroDepartamento) {
+            empleadosFiltrados = empleados.filter(e => e.departamentoId == filtroDepartamento);
+        }
+        
+        // Aplicar búsqueda si existe
+        const searchTerm = document.getElementById('search-empleado').value.toLowerCase();
+        if (searchTerm) {
+            empleadosFiltrados = empleadosFiltrados.filter(e => 
+                e.nombre.toLowerCase().includes(searchTerm) || 
+                e.cedula.toLowerCase().includes(searchTerm) ||
+                e.email.toLowerCase().includes(searchTerm)
+            );
+        }
+        
         // Mostrar lista
         const lista = document.getElementById('empleados-list');
-        lista.innerHTML = `
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Nombre</th>
-                        <th style="padding: 12px;">Cédula</th>
-                        <th style="padding: 12px;">Email</th>
-                        <th style="padding: 12px;">Departamento</th>
-                        <th style="padding: 12px;">Cargo</th>
-                        <th style="padding: 12px;">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${empleados.map(e => `
-                        <tr style="border-bottom: 1px solid #eee;">
-                            <td style="padding: 10px;">${e.nombre}</td>
-                            <td style="padding: 10px;">${e.cedula}</td>
-                            <td style="padding: 10px;">${e.email}</td>
-                            <td style="padding: 10px;">${departamentos.find(d => d.id === e.departamentoId)?.nombre || 'N/A'}</td>
-                            <td style="padding: 10px;">${e.cargo}</td>
-                            <td style="padding: 10px;">
-                                <button class="btn btn-secondary btn-sm" onclick="editarEmpleado('${e.id}')">Editar</button>
-                                <button class="btn btn-danger btn-sm" onclick="eliminarEmpleado('${e.id}')">Eliminar</button>
-                            </td>
+        if (empleadosFiltrados.length === 0) {
+            lista.innerHTML = '<div class="empty-state"><div class="empty-icon">👥</div><p>No hay empleados registrados</p></div>';
+        } else {
+            lista.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                            <th style="padding: 12px;">Nombre</th>
+                            <th style="padding: 12px;">Cédula</th>
+                            <th style="padding: 12px;">Email</th>
+                            <th style="padding: 12px;">Departamento</th>
+                            <th style="padding: 12px;">Cargo</th>
+                            <th style="padding: 12px;">Acciones</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
+                    </thead>
+                    <tbody>
+                        ${empleadosFiltrados.map(e => `
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                                <td style="padding: 10px;">${e.nombre}</td>
+                                <td style="padding: 10px;">${e.cedula}</td>
+                                <td style="padding: 10px;">${e.email}</td>
+                                <td style="padding: 10px;">${departamentos.find(d => d.id === e.departamentoId)?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${e.cargo}</td>
+                                <td style="padding: 10px;">
+                                    <button class="btn btn-secondary btn-sm" onclick="editarEmpleado('${e.id}')">Editar</button>
+                                    <button class="btn btn-danger btn-sm" onclick="eliminarEmpleado('${e.id}')">Eliminar</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
     } catch (error) {
         console.error('Error:', error);
     }
@@ -1040,7 +1126,7 @@ async function eliminarTurno(id) {
 }
 
 function filtrarEmpleados() {
-    // Implementar búsqueda
+    cargarEmpleados();
 }
 
 // ====================================
@@ -1055,14 +1141,14 @@ async function cargarDepartamentos() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Nombre</th>
-                        <th style="padding: 12px;">Descripción</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${departamentos.map(d => `
-                        <tr style="border-bottom: 1px solid #eee;">
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                            <th style="padding: 12px;">Nombre</th>
+                            <th style="padding: 12px;">Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${departamentos.map(d => `
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
                             <td style="padding: 10px;">${d.nombre}</td>
                             <td style="padding: 10px;">${d.descripcion || '-'}</td>
                         </tr>
@@ -1124,38 +1210,57 @@ async function cargarUsuarios() {
             fetch('/api/departamentos').then(r => r.json())
         ]);
         
-        // Llenar select departamento
+        // Llenar filtro de departamentos
+        const filterDepto = document.getElementById('usuarios-filter-departamento');
+        const filtroDepartamento = filterDepto.value;
+        filterDepto.innerHTML = `<option value="">Todos los departamentos</option>` + 
+            departamentos.map(d => `<option value="${d.id}" ${filtroDepartamento == d.id ? 'selected' : ''}>${d.nombre}</option>`).join('');
+        
+        // Llenar select departamento en formulario
         const selectDepto = document.getElementById('usuario-departamento');
-        selectDepto.innerHTML = departamentos.map(d => `<option value="${d.id}">${d.nombre}</option>`).join('');
+        selectDepto.innerHTML = `<option value="">Seleccionar departamento</option>` + 
+            departamentos.map(d => `<option value="${d.id}">${d.nombre}</option>`).join('');
+        
+        // Filtrar usuarios por departamento
+        let usuariosFiltrados = usuarios;
+        if (filtroDepartamento) {
+            usuariosFiltrados = usuarios.filter(u => u.departamentoId == filtroDepartamento);
+        }
         
         // Mostrar lista
         const lista = document.getElementById('usuarios-list');
-        lista.innerHTML = `
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Nombre</th>
-                        <th style="padding: 12px;">Email</th>
-                        <th style="padding: 12px;">Rol</th>
-                        <th style="padding: 12px;">Jerarquía</th>
-                        <th style="padding: 12px;">Estado</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${usuarios.map(u => `
-                        <tr style="border-bottom: 1px solid #eee;">
-                            <td style="padding: 10px;">${u.nombre}</td>
-                            <td style="padding: 10px;">${u.email}</td>
-                            <td style="padding: 10px;">${getRolDisplay(u.rol)}</td>
-                            <td style="padding: 10px;">Nivel ${u.jerarquia}</td>
-                            <td style="padding: 10px;">
-                                <span class="badge ${u.activo ? 'badge-success' : 'badge-danger'}">${u.activo ? 'Activo' : 'Inactivo'}</span>
-                            </td>
+        if (usuariosFiltrados.length === 0) {
+            lista.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><p>No hay usuarios registrados</p></div>';
+        } else {
+            lista.innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                            <th style="padding: 12px;">Nombre</th>
+                            <th style="padding: 12px;">Email</th>
+                            <th style="padding: 12px;">Departamento</th>
+                            <th style="padding: 12px;">Rol</th>
+                            <th style="padding: 12px;">Jerarquía</th>
+                            <th style="padding: 12px;">Estado</th>
                         </tr>
-                    `).join('')}
-                </tbody>
-            </table>
-        `;
+                    </thead>
+                    <tbody>
+                        ${usuariosFiltrados.map(u => `
+                            <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                                <td style="padding: 10px;">${u.nombre}</td>
+                                <td style="padding: 10px;">${u.email}</td>
+                                <td style="padding: 10px;">${departamentos.find(d => d.id === u.departamentoId)?.nombre || '-'}</td>
+                                <td style="padding: 10px;">${getRolDisplay(u.rol)}</td>
+                                <td style="padding: 10px;">Nivel ${u.jerarquia}</td>
+                                <td style="padding: 10px;">
+                                    <span class="badge ${u.activo ? 'badge-success' : 'badge-danger'}">${u.activo ? 'Activo' : 'Inactivo'}</span>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
     } catch (error) {
         console.error('Error:', error);
     }
@@ -1210,15 +1315,18 @@ async function handleUsuarioSubmit(e) {
         });
         
         if (response.ok) {
-            alert('Usuario creado');
+            alert('Usuario creado correctamente');
             cancelarUsuario();
             cargarUsuarios();
         } else {
-            const error = await response.json();
-            alert(error.error || 'Error');
+            const errorData = await response.json();
+            // Mostrar mensaje de error detallado del servidor
+            const errorMsg = errorData.error || errorData.mensaje || 'Error al crear usuario';
+            alert(errorMsg);
         }
     } catch (error) {
         console.error('Error:', error);
+        alert('Error de conexión con el servidor');
     }
 }
 
@@ -1234,20 +1342,21 @@ async function cargarTurnos() {
         lista.innerHTML = `
             <table style="width: 100%; border-collapse: collapse;">
                 <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
-                        <th style="padding: 12px;">Nombre</th>
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                        <th style="padding: 12px; text-align: left;">Nombre</th>
                         <th style="padding: 12px;">Hora Inicio</th>
                         <th style="padding: 12px;">Hora Fin</th>
-                        <th style="padding: 12px;">Descripción</th>
+                        <th style="padding: 12px; text-align: left;">Descripción</th>
+                        <th style="padding: 12px;">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     ${turnos.map(t => `
-                        <tr style="border-bottom: 1px solid #eee;">
-                            <td style="padding: 10px;">${t.nombre}</td>
+                        <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                            <td style="padding: 10px; text-align: left;">${t.nombre}</td>
                             <td style="padding: 10px;">${t.horaInicio}</td>
                             <td style="padding: 10px;">${t.horaFin}</td>
-                            <td style="padding: 10px;">${t.descripcion || '-'}</td>
+                            <td style="padding: 10px; text-align: left;">${t.descripcion || '-'}</td>
                             <td style="padding: 10px;">
                                 <button class="btn btn-secondary btn-sm" onclick="editarTurno('${t.id}')">Editar</button>
                                 <button class="btn btn-danger btn-sm" onclick="eliminarTurno('${t.id}')">Eliminar</button>
@@ -1341,7 +1450,7 @@ async function generarReporteAsistencia() {
             <h4>Reporte de Asistencia - ${meses[mes - 1]} ${anio}</h4>
             <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
                 <thead>
-                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9);">
+                    <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
                         <th style="padding: 12px;">Empleado</th>
                         <th style="padding: 12px;">Departamento</th>
                         <th style="padding: 12px;">Días Laborados</th>
@@ -1352,7 +1461,7 @@ async function generarReporteAsistencia() {
                 </thead>
                 <tbody>
                     ${datosReporte.map(r => `
-                        <tr style="border-bottom: 1px solid #eee;">
+                        <tr style="border-bottom: 1px solid #eee; text-align: center;">
                             <td style="padding: 10px;">${r.empleado?.nombre || 'N/A'}</td>
                             <td style="padding: 10px;">${r.departamento?.nombre || 'N/A'}</td>
                             <td style="padding: 10px;">${r.diasConHorario} / ${r.totalDiasLaborales}</td>
@@ -1441,6 +1550,50 @@ function formatearFechaHora(fechaStr) {
     const fecha = new Date(fechaStr);
     return fecha.toLocaleString('es-ES');
 }
+
+// ====================================
+// DARK MODE
+// ====================================
+
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const btns = document.querySelectorAll('#dark-mode-btn');
+    
+    if (document.body.classList.contains('dark-mode')) {
+        btns.forEach(btn => {
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = 'bi bi-sun-fill';
+            const text = btn.querySelector('span');
+            if (text) text.textContent = 'Modo Claro';
+            btn.title = 'Modo Claro';
+        });
+        localStorage.setItem('darkMode', 'enabled');
+    } else {
+        btns.forEach(btn => {
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = 'bi bi-moon-stars-fill';
+            const text = btn.querySelector('span');
+            if (text) text.textContent = 'Modo Oscuro';
+            btn.title = 'Modo Oscuro';
+        });
+        localStorage.setItem('darkMode', 'disabled');
+    }
+}
+
+// Cargar preferencia de modo oscuro al iniciar
+document.addEventListener('DOMContentLoaded', function() {
+    if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        const btns = document.querySelectorAll('#dark-mode-btn');
+        btns.forEach(btn => {
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = 'bi bi-sun-fill';
+            const text = btn.querySelector('span');
+            if (text) text.textContent = 'Modo Claro';
+            btn.title = 'Modo Claro';
+        });
+    }
+});
 
 // Cerrar modal al hacer clic fuera
 document.addEventListener('click', function(e) {

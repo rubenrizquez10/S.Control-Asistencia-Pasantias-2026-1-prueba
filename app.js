@@ -14,6 +14,7 @@ const PORT = process.env.PORT || 3000;
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
+app.use('/assets', express.static(__dirname));
 app.use(session({
     secret: process.env.SESSION_SECRET || 'sibci-guarico-default-secret',
     resave: false,

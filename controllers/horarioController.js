@@ -1,5 +1,4 @@
 const db = require('../config/database');
-const { v4: uuidv4 } = require('uuid');
 const { registrarAuditoria } = require('./authController');
 const CalendarioHorario = require('../models/CalendarioHorario');
 const TurnoDefinido = require('../models/TurnoDefinido');
@@ -11,22 +10,16 @@ async function listar(req, res) {
         
         let horarios;
         
-        if (fecha) {
-            horarios = CalendarioHorario.findByFecha(fecha);
-        } else if (fechaInicio && fechaFin) {
-            horarios = CalendarioHorario.findByRangoFechas(fechaInicio, fechaFin);
-        } else if (idUsuario) {
-            horarios = CalendarioHorario.findByUsuario(idUsuario);
-        } else {
-            horarios = CalendarioHorario.findAllCompleto();
+        // Usar findAllCompleto con filtros para siempre devolver datos enriquecidos
+        const filtros = {};
+        if (fecha) filtros.fecha = fecha;
+        if (fechaInicio && fechaFin) {
+            filtros.fechaInicio = fechaInicio;
+            filtros.fechaFin = fechaFin;
         }
+        if (idUsuario) filtros.idUsuario = idUsuario;
         
-        // Filtrar por departamento para jefes
-        if (req.session.usuarioRol === 'jefe_departamento') {
-            horarios = horarios.filter(h => {
-                return h.usuario && h.usuario.departamentoId === req.session.departamentoId;
-            });
-        }
+        horarios = CalendarioHorario.findAllCompleto(filtros);
         
         res.json(horarios);
     } catch (error) {
@@ -40,19 +33,20 @@ async function crear(req, res) {
     try {
         const { empleadoId, turnoId, fecha, observaciones } = req.body;
         
-        // Validar existencia de usuario y turno
-        const usuario = require('../models/Usuario').findById(empleadoId);
+        // Validar existencia de empleado y turno
+        const database = db.readDatabase();
+        const empleado = database.empleados.find(e => e.id === empleadoId);
         const turno = TurnoDefinido.findById(turnoId);
         
-        if (!usuario) return res.status(404).json({ error: 'Usuario no encontrado' });
+        if (!empleado) return res.status(404).json({ error: 'Usuario no encontrado' });
         if (!turno) return res.status(404).json({ error: 'Turno no encontrado' });
         
-        // Verificar duplicado - compatible con ambos nombres de campo
-        if (CalendarioHorario.existeAsignacion(empleadoId, fecha) || CalendarioHorario.existeAsignacion(idUsuario, fecha)) {
+        // Verificar duplicado
+        if (CalendarioHorario.existeAsignacion(empleadoId, fecha)) {
             return res.status(400).json({ error: 'Ya existe un horario asignado para este usuario en esta fecha' });
         }
         
-        // Crear horario - soportando todos los nombres de campos posibles
+        // Crear horario
         const horario = new CalendarioHorario({
             idUsuario: empleadoId,
             usuarioId: empleadoId,
@@ -67,10 +61,12 @@ async function crear(req, res) {
         horario.save();
         
         registrarAuditoria(req, 'ASIGNAR_HORARIO', 
-            `Asignó turno ${turno.nombre} a ${usuario.nombre} para fecha ${fecha}`
+            `Asignó turno ${turno.nombre} a ${empleado.nombre} para fecha ${fecha}`
         );
         
-        res.json(horario.toJSON());
+        // Devolver horario enriquecido
+        const horarioEnriquecido = CalendarioHorario.enriquecerHorario(horario);
+        res.json(horarioEnriquecido);
     } catch (error) {
         console.error('Error:', error);
         res.status(500).json({ error: 'Error interno' });

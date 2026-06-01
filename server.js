@@ -19,10 +19,14 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Configuracion para Proxy de Render (HTTPS)
+app.set('trust proxy', 1);
+
 // Configuración general
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
+app.use('/assets', express.static(__dirname));
 app.use(session({
     secret: process.env.SESSION_SECRET || 'sibci-guarico-secret-key-2026',
     resave: false,
@@ -44,8 +48,11 @@ const empleadoController = require('./controllers/empleadoController');
 const horarioController = require('./controllers/horarioController');
 const departamentoController = require('./controllers/departamentoController');
 const turnoController = require('./controllers/turnoController');
+const usuarioController = require('./controllers/usuarioController');
 const faltaController = require('./controllers/faltaController');
 const vacacionesController = require('./controllers/vacacionesController');
+const notificacionMedicaController = require('./controllers/notificacionMedicaController');
+const reporteController = require('./controllers/reporteController');
 
 // ====================================
 // RUTAS CON SEGURIDAD AVANZADA
@@ -66,6 +73,13 @@ app.get('/api/empleados/:id', requireAuth, empleadoController.obtener);
 app.post('/api/empleados', verificarPermisos('administrador', 'rrhh'), empleadoController.crear);
 app.put('/api/empleados/:id', verificarPermisos('administrador', 'rrhh'), empleadoController.actualizar);
 app.delete('/api/empleados/:id', verificarPermisos('administrador'), empleadoController.eliminar);
+
+// Usuarios del Sistema (Gestión de usuarios del sistema, no empleados)
+app.get('/api/usuarios', verificarPermisos('administrador'), usuarioController.listar);
+app.get('/api/usuarios/:id', verificarPermisos('administrador'), usuarioController.obtener);
+app.post('/api/usuarios', verificarPermisos('administrador'), usuarioController.crear);
+app.put('/api/usuarios/:id', verificarPermisos('administrador'), usuarioController.actualizar);
+app.delete('/api/usuarios/:id', verificarPermisos('administrador'), usuarioController.eliminar);
 
 // Turnos Definidos
 app.get('/api/turnos', requireAuth, turnoController.listar);
@@ -95,7 +109,18 @@ app.post('/api/faltas', verificarPermisos('administrador', 'rrhh', 'jefe_departa
 app.get('/api/vacaciones', requireAuth, vacacionesController.listar);
 app.post('/api/vacaciones', verificarPermisos('administrador', 'rrhh'), vacacionesController.crear);
 
+// Notificaciones Médicas
+app.get('/api/notificaciones-medicas', requireAuth, notificacionMedicaController.listar);
+app.post('/api/notificaciones-medicas', verificarPermisos('administrador', 'rrhh', 'jefe_departamento'), notificacionMedicaController.crear);
+
+// Reportes
+app.get('/api/reportes/asistencia', requireAuth, verificarPermisos('administrador', 'rrhh'), reporteController.reporteAsistencia);
+
 // Ruta principalnpp
+app.get('/logo.webp', (req, res) => {
+    res.sendFile(path.join(__dirname, '1758818616084-20250925_122353.webp'));
+});
+
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });

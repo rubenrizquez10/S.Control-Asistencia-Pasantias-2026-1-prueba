@@ -1,6 +1,5 @@
 const db = require('../config/database');
 const TurnoDefinido = require('./TurnoDefinido');
-const Usuario = require('./Usuario');
 
 /**
  * Modelo Calendario Horarios
@@ -9,7 +8,7 @@ const Usuario = require('./Usuario');
 class CalendarioHorario {
     constructor(data = {}) {
         this.id = data.id || null;
-        this.idUsuario = data.idUsuario || data.ID_Usuario || data.usuarioId || null;
+        this.idUsuario = data.idUsuario || data.ID_Usuario || data.usuarioId || data.empleadoId || null;
         this.idTurno = data.idTurno || data.ID_Turno || data.turnoId || null;
         this.fecha = data.fecha || data.Fecha || '';
         this.observaciones = data.observaciones || data.Observaciones || '';
@@ -93,7 +92,23 @@ class CalendarioHorario {
     }
 
     /**
-     * Obtener horarios con datos completos (usuario + turno)
+     * Enriquecer un horario con datos de empleado, departamento y turno
+     */
+    static enriquecerHorario(horario) {
+        const database = db.readDatabase();
+        const empleado = database.empleados.find(e => e.id === horario.idUsuario);
+        const departamento = empleado ? database.departamentos.find(d => d.id === empleado.departamentoId) : null;
+        return {
+            ...horario.toJSON(),
+            empleado: empleado || null,
+            departamento: departamento || null,
+            turno: TurnoDefinido.findById(horario.idTurno)?.toJSON() || null
+        };
+    }
+
+    /**
+     * Obtener horarios con datos completos (empleado + turno)
+     * Soporta filtros: fecha, fechaInicio, fechaFin, idUsuario
      */
     static findAllCompleto(filtros = {}) {
         const database = db.readDatabase();
@@ -103,17 +118,17 @@ class CalendarioHorario {
             horarios = horarios.filter(h => h.fecha === filtros.fecha);
         }
         
+        if (filtros.fechaInicio && filtros.fechaFin) {
+            horarios = horarios.filter(h => h.fecha >= filtros.fechaInicio && h.fecha <= filtros.fechaFin);
+        }
+        
         if (filtros.idUsuario) {
             horarios = horarios.filter(h => h.idUsuario === filtros.idUsuario);
         }
 
         return horarios.map(h => {
             const horario = new CalendarioHorario(h);
-            return {
-                ...horario.toJSON(),
-                usuario: Usuario.findById(h.idUsuario)?.toPublicJSON(),
-                turno: TurnoDefinido.findById(h.idTurno)?.toJSON()
-            };
+            return CalendarioHorario.enriquecerHorario(horario);
         });
     }
 

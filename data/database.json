@@ -135,11 +135,31 @@
       "horaInicio": "01:33",
       "horaFin": "03:34",
       "descripcion": "madrugando",
-      "activo": true,
+      "activo": false,
       "fechaCreacion": "2026-04-16T17:34:40.013Z"
+    },
+    {
+      "id": "turno-1780265388171",
+      "nombre": "noches",
+      "horaInicio": "03:15",
+      "horaFin": "15:01",
+      "descripcion": "kk",
+      "activo": true,
+      "fechaCreacion": "2026-05-31T22:09:48.171Z"
     }
   ],
-  "horarios": [],
+  "horarios": [
+    {
+      "id": "horario-1780265902292",
+      "idUsuario": "emp-001",
+      "idTurno": "turno-1780265388171",
+      "fecha": "2026-06-02",
+      "observaciones": "",
+      "creadoPor": "admin-001",
+      "activo": true,
+      "fechaCreacion": "2026-05-31T22:18:22.292Z"
+    }
+  ],
   "faltas": [
     {
       "id": "falta-b0dcd2ea",
@@ -371,6 +391,312 @@
       "detalle": "Usuario Administrador Principal  cerró sesión",
       "ip": "::1",
       "fecha": "2026-05-04T01:54:55.938Z"
+    },
+    {
+      "id": "c5c2a508-827d-4400-a3b0-0834cce103a4",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:02:27.525Z"
+    },
+    {
+      "id": "2ad2e990-ccc7-4794-b52b-ac2a27d0499d",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:10:31.222Z"
+    },
+    {
+      "id": "d94c6ac9-e59b-453b-851a-89b96cca74e7",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:12:26.231Z"
+    },
+    {
+      "id": "c24ea144-2623-433f-8b77-922a90f26ef0",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:16:40.357Z"
+    },
+    {
+      "id": "e9a6417f-2dea-4d2c-97fb-676bf7ebc4ff",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:16:48.409Z"
+    },
+    {
+      "id": "183f48a7-48d5-4edc-932d-7d94330de5b2",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:40:43.406Z"
+    },
+    {
+      "id": "7ad94a88-e925-4507-8548-7cda23cbd7a8",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:43:14.526Z"
+    },
+    {
+      "id": "6fb19a79-9a08-4287-bfe0-30654a73d22b",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-04T19:43:45.291Z"
+    },
+    {
+      "id": "09c86a94-b364-4cfd-96c3-af949049db72",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-12T15:59:49.624Z"
+    },
+    {
+      "id": "ec6b0328-ffb8-487c-9b2e-5d4c4c4dc044",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "ELIMINAR_TURNO",
+      "detalle": "Eliminó turno: noche ",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-12T17:52:55.634Z"
+    },
+    {
+      "id": "bc08522a-0b8f-48f2-88e4-17790e48cc8e",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-31T19:20:57.198Z"
+    },
+    {
+      "id": "0ed9d98b-5437-45e4-8bf0-d5efeb644e30",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "CREAR_TURNO",
+      "detalle": "Creó turno definido: noches (03:15 - 15:01)",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-31T22:09:48.173Z"
+    },
+    {
+      "id": "73222f79-6832-4ae8-844e-0e26d286e4b5",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-31T22:17:30.818Z"
+    },
+    {
+      "id": "da7a60ed-c8b4-4b86-b0a0-749f1ff4445a",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-31T22:17:33.405Z"
+    },
+    {
+      "id": "baefbf5c-3e14-4a2d-bacc-e51c4f970773",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "ASIGNAR_HORARIO",
+      "detalle": "Asignó turno noches a Juan Pérez para fecha 2026-06-02",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-31T22:18:22.294Z"
+    },
+    {
+      "id": "40d15ce1-7edf-4ad3-a4c1-de4cf97c07d7",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-05-31T22:36:35.014Z"
+    },
+    {
+      "id": "f9767480-406b-4c2c-93a8-c1359353c337",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:04:05.345Z"
+    },
+    {
+      "id": "78088a48-43b9-4bca-9e05-822caf32b287",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:06:52.939Z"
+    },
+    {
+      "id": "10e1aad5-4123-4566-a6b4-a7cd1a8095ae",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:06:59.962Z"
+    },
+    {
+      "id": "e227f426-0088-422c-97ce-842534cfb6d7",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:10:12.049Z"
+    },
+    {
+      "id": "e031d8e0-6b84-454a-8b2d-f1a21d196c63",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:11:41.456Z"
+    },
+    {
+      "id": "83e39ae7-391e-4fd3-b047-37784ba12cbb",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:11:46.070Z"
+    },
+    {
+      "id": "6bb615f3-4b9c-4156-9b3b-91a602294102",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:16:17.214Z"
+    },
+    {
+      "id": "bafb7745-a7eb-45e8-82a6-43fd4d1c8536",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:16:24.219Z"
+    },
+    {
+      "id": "2da29a4e-0d43-46a8-9f27-5e9a81fa5f49",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:16:53.096Z"
+    },
+    {
+      "id": "450d8f43-ccf4-4432-b258-1f148286f08a",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:17:23.768Z"
+    },
+    {
+      "id": "f0125bf6-62f9-4bca-9ff7-2f3058e09045",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:18:19.429Z"
+    },
+    {
+      "id": "937ba586-5182-4c27-ab04-4ee9ed065e8f",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:22:55.700Z"
+    },
+    {
+      "id": "da648ffc-16d4-41ee-ab50-258b80dd1a23",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T14:26:23.328Z"
+    },
+    {
+      "id": "d77cce74-4714-491b-b568-ed2a983c3410",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T17:44:23.412Z"
+    },
+    {
+      "id": "10af0b80-7af7-4a1d-b6dc-fd300b757bc4",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T17:46:09.675Z"
+    },
+    {
+      "id": "eb3191fd-f5c7-4886-9e5a-b5ffcb094a80",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T17:47:15.902Z"
+    },
+    {
+      "id": "42b6b5e1-9f88-473d-9d3e-73cd68bf5a40",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T17:51:16.234Z"
+    },
+    {
+      "id": "adfdc89c-e244-484e-8f88-c32958cbcbdf",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T17:51:19.767Z"
     }
   ]
 }
