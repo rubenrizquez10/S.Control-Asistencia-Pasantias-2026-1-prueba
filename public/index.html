@@ -58,7 +58,12 @@
                     </div>
                     <div class="form-group">
                         <label for="password">Contraseña</label>
-                        <input type="password" id="password" required placeholder="••••••••">
+                        <div class="input-wrapper" style="position: relative;">
+                            <input type="password" id="password" required placeholder="••••••••" style="padding-right: 44px;">
+                            <span class="password-toggle" onclick="togglePasswordVisibility()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #8b95a5; font-size: 1.15em; z-index: 5; user-select: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px;">
+                                <i class="bi bi-eye" id="password-toggle-icon"></i>
+                            </span>
+                        </div>
                     </div>
                     <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
                     <div id="login-error" class="error-message" style="display: none;"></div>
@@ -67,7 +72,8 @@
                 <div class="login-footer">
                     <strong>Credenciales de prueba</strong>
                     Admin: admin@fundacion.com / admin123<br>
-                    RRHH: rrhh@fundacion.com / rrhh123
+                    RRHH: rrhh@fundacion.com / rrhh123<br>
+                    Supervisor: supervisor@fundacion.com / supervisor123
                 </div>
             </div>
         </div>
@@ -132,9 +138,9 @@
                 <div class="toolbar">
                     <div class="filter-group">
                         <label>Desde:</label>
-                        <input type="date" id="filter-fecha-desde">
+                        <input type="date" id="filter-fecha-desde" onkeydown="return false">
                         <label>Hasta:</label>
-                        <input type="date" id="filter-fecha-hasta">
+                        <input type="date" id="filter-fecha-hasta" onkeydown="return false">
                         <select id="filter-departamento">
                             <option value="">Todos los departamentos</option>
                         </select>
@@ -304,6 +310,10 @@
                             <input type="text" id="notificacion-medico" placeholder="Nombre del médico">
                         </div>
                         <div class="form-group">
+                            <label>Institución:</label>
+                            <input type="text" id="notificacion-institucion" placeholder="Hospital, clínica o centro de salud">
+                        </div>
+                        <div class="form-group">
                             <label>Observaciones:</label>
                             <textarea id="notificacion-observaciones" rows="3"></textarea>
                         </div>
@@ -442,6 +452,7 @@
                                     <option value="administrador">Administrador</option>
                                     <option value="rrhh">RRHH</option>
                                     <option value="jefe_departamento">Jefe de Departamento</option>
+                                    <option value="supervisor">Supervisor</option>
                                     <option value="empleado">Empleado</option>
                                 </select>
                             </div>
@@ -540,6 +551,19 @@
                 </div>
             </section>
 
+            <!-- Verificar Documentos -->
+            <section id="section-verificar" class="section" style="display: none;">
+                <h3>✅ Verificar Documentos</h3>
+                <p style="color: #6c757d; margin-bottom: 20px;">Ingrese el código de verificación de 8 dígitos alfanuméricos que se generó al crear el reporte para validar su autenticidad.</p>
+                <div class="verify-container">
+                    <div class="verify-input-group">
+                        <input type="text" id="verify-codigo" maxlength="8" placeholder="Ej: AB3X7K9M" style="text-transform: uppercase; letter-spacing: 4px; font-size: 1.4em; font-weight: 700; text-align: center; font-family: 'Courier New', monospace;">
+                        <button onclick="verificarDocumento()" class="btn btn-primary"><i class="bi bi-shield-check"></i> Verificar</button>
+                    </div>
+                    <div id="verify-result" class="verify-result"></div>
+                </div>
+            </section>
+
             <!-- Auditoría -->
             <section id="section-auditoria" class="section" style="display: none;">
                 <h3>🔍 Registro de Auditoría</h3>
@@ -558,10 +582,22 @@
                             <option value="">Todas</option>
                             <option value="LOGIN">Login</option>
                             <option value="LOGOUT">Logout</option>
+                            <option value="LOGIN_FALLIDO">Login Fallido</option>
                             <option value="CREAR">Crear</option>
                             <option value="ACTUALIZAR">Actualizar</option>
                             <option value="ELIMINAR">Eliminar</option>
+                            <option value="REGISTRAR">Registrar</option>
+                            <option value="ASIGNAR">Asignar</option>
+                            <option value="APROBAR">Aprobar</option>
                         </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Usuario:</label>
+                        <input type="text" id="audit-usuario" placeholder="Nombre del usuario">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="text" id="audit-email" placeholder="Correo del usuario">
                     </div>
                     <button onclick="cargarAuditoria()" class="btn btn-secondary">Filtrar</button>
                 </div>

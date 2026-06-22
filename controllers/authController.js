@@ -12,10 +12,21 @@ function getClientIP(req) {
 
 function registrarAuditoria(req, accion, detalle) {
     const database = db.readDatabase();
+    
+    // Buscar email del usuario si está disponible
+    let usuarioEmail = '';
+    if (req.session.usuarioId) {
+        const usuario = database.usuarios.find(u => u.id === req.session.usuarioId);
+        if (usuario) {
+            usuarioEmail = usuario.correo || usuario.email || '';
+        }
+    }
+    
     const entrada = {
         id: require('uuid').v4(),
         usuarioId: req.session.usuarioId || 'sistema',
         usuarioNombre: req.session.usuarioNombre || 'Sistema',
+        usuarioEmail: usuarioEmail,
         accion: accion,
         detalle: detalle,
         ip: getClientIP(req),

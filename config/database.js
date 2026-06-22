@@ -18,7 +18,8 @@ function readDatabase() {
             faltas: [], 
             vacaciones: [], 
             notificacionesMedicas: [], 
-            auditoria: [] 
+            auditoria: [],
+            reportes: []
         };
     }
 }

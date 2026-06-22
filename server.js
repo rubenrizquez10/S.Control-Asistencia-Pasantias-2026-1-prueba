@@ -53,6 +53,7 @@ const faltaController = require('./controllers/faltaController');
 const vacacionesController = require('./controllers/vacacionesController');
 const notificacionMedicaController = require('./controllers/notificacionMedicaController');
 const reporteController = require('./controllers/reporteController');
+const auditoriaController = require('./controllers/auditoriaController');
 
 // ====================================
 // RUTAS CON SEGURIDAD AVANZADA
@@ -114,9 +115,15 @@ app.get('/api/notificaciones-medicas', requireAuth, notificacionMedicaController
 app.post('/api/notificaciones-medicas', verificarPermisos('administrador', 'rrhh', 'jefe_departamento'), notificacionMedicaController.crear);
 
 // Reportes
-app.get('/api/reportes/asistencia', requireAuth, verificarPermisos('administrador', 'rrhh'), reporteController.reporteAsistencia);
+app.get('/api/reportes/asistencia', requireAuth, verificarPermisos('administrador', 'rrhh', 'supervisor'), reporteController.reporteAsistencia);
 
-// Ruta principalnpp
+// Auditoría
+app.get('/api/auditoria', requireAuth, verificarPermisos('administrador', 'rrhh', 'supervisor'), auditoriaController.listar);
+
+// Verificación de documentos (ruta pública - sin autenticación)
+app.get('/api/reportes/verificar/:codigo', reporteController.verificarReporte);
+
+// Ruta principal
 app.get('/logo.webp', (req, res) => {
     res.sendFile(path.join(__dirname, '1758818616084-20250925_122353.webp'));
 });

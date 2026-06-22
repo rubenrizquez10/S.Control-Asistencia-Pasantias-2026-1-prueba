@@ -106,6 +106,59 @@ async function logout() {
     mostrarLogin();
 }
 
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('password');
+    const icon = document.getElementById('password-toggle-icon');
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+    } else {
+        passwordInput.type = 'password';
+        icon.className = 'bi bi-eye';
+    }
+}
+
+function inicializarFiltrosHorario() {
+    const desde = document.getElementById('filter-fecha-desde');
+    const hasta = document.getElementById('filter-fecha-hasta');
+    const hoy = new Date();
+    
+    // Establecer rango válido: pasado/presente, no futuro
+    const hoyStr = hoy.toISOString().split('T')[0];
+    
+    // Si no hay valor, poner fecha actual como "desde" inicial (un mes atrás)
+    if (!desde.value) {
+        const haceUnMes = new Date();
+        haceUnMes.setMonth(haceUnMes.getMonth() - 1);
+        desde.value = haceUnMes.toISOString().split('T')[0];
+    }
+    if (!hasta.value) {
+        hasta.value = hoyStr;
+    }
+    
+    // "Hasta" no puede exceder hoy
+    hasta.max = hoyStr;
+    
+    // "Desde" no puede exceder "hasta"
+    desde.max = hasta.value;
+    
+    // Cuando cambia "desde", ajustar el min de "hasta" y max de "desde"
+    desde.addEventListener('change', function() {
+        hasta.min = this.value;
+        if (hasta.value < this.value) {
+            hasta.value = this.value;
+        }
+    });
+    
+    // Cuando cambia "hasta", ajustar el max de "desde"
+    hasta.addEventListener('change', function() {
+        desde.max = this.value;
+        if (desde.value > this.value) {
+            desde.value = this.value;
+        }
+    });
+}
+
 function mostrarLogin() {
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('app-screen').style.display = 'none';
@@ -134,6 +187,7 @@ function getRolDisplay(rol) {
         'administrador': 'Administrador',
         'rrhh': 'Recursos Humanos',
         'jefe_departamento': 'Jefe de Departamento',
+        'supervisor': 'Supervisor',
         'empleado': 'Empleado'
     };
     return roles[rol] || rol;
@@ -170,9 +224,10 @@ function configurarNavegacion(rol) {
         items.push({ id: 'turnos', label: '<i class="bi bi-clock-history"></i> Turnos', section: 'turnos' });
     }
     
-    // Reportes - Admin y RRHH
-    if (rol === 'administrador' || rol === 'rrhh') {
+    // Reportes - Admin, RRHH, Supervisor y Jefe de Departamento
+    if (rol === 'administrador' || rol === 'rrhh' || rol === 'supervisor' || rol === 'jefe_departamento') {
         items.push({ id: 'reportes', label: '<i class="bi bi-file-earmark-bar-graph"></i> Reportes', section: 'reportes' });
+        items.push({ id: 'verificar', label: '<i class="bi bi-shield-check"></i> Verificar Docs', section: 'verificar' });
         items.push({ id: 'auditoria', label: '<i class="bi bi-clipboard2-data"></i> Auditoría', section: 'auditoria' });
     }
     
@@ -229,6 +284,12 @@ function mostrarSeccion(seccionId) {
             break;
         case 'reportes':
             cargarDepartamentosReporte();
+            break;
+        case 'verificar':
+            // Limpiar resultado anterior
+            document.getElementById('verify-result').innerHTML = '';
+            document.getElementById('verify-codigo').value = '';
+            document.getElementById('verify-codigo').focus();
             break;
         case 'auditoria':
             cargarAuditoria();
@@ -445,8 +506,12 @@ async function generarCalendario() {
 
 async function mostrarHorarioDia(fecha) {
     try {
-        const response = await fetch(`/api/horarios?fecha=${fecha}`);
+        const [response, deptosResponse] = await Promise.all([
+            fetch(`/api/horarios?fecha=${fecha}`),
+            fetch('/api/departamentos')
+        ]);
         const horarios = await response.json();
+        const departamentos = await deptosResponse.json();
         
         const modal = document.getElementById('calendar-modal');
         const modalTitle = document.getElementById('modal-title');
@@ -462,18 +527,22 @@ async function mostrarHorarioDia(fecha) {
                     <thead>
                         <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
                             <th style="padding: 10px;">Empleado</th>
+                            <th style="padding: 10px;">Departamento</th>
                             <th style="padding: 10px;">Turno</th>
                             <th style="padding: 10px;">Horario</th>
                         </tr>
                     </thead>
                     <tbody>
-                        ${horarios.map(h => `
+                        ${horarios.map(h => {
+                            const depto = h.empleado?.departamentoId ? departamentos.find(d => d.id === h.empleado.departamentoId) : null;
+                            return `
                             <tr style="border-bottom: 1px solid #eee; text-align: center;">
                                 <td style="padding: 10px;">${h.empleado?.nombre || 'N/A'}</td>
+                                <td style="padding: 10px;">${depto?.nombre || h.empleado?.departamento?.nombre || '-'}</td>
                                 <td style="padding: 10px;">${h.turno?.nombre || 'N/A'}</td>
                                 <td style="padding: 10px;">${h.turno?.horaInicio || ''} - ${h.turno?.horaFin || ''}</td>
                             </tr>
-                        `).join('')}
+                        `}).join('')}
                     </tbody>
                 </table>
             `;
@@ -495,12 +564,36 @@ function cerrarModal() {
 
 async function cargarHorarios() {
     try {
+        // Inicializar filtros si no se han inicializado
+        if (!window._filtrosHorarioInicializados) {
+            inicializarFiltrosHorario();
+            window._filtrosHorarioInicializados = true;
+        }
+        
+        const desde = document.getElementById('filter-fecha-desde').value;
+        const hasta = document.getElementById('filter-fecha-hasta').value;
+        const deptoId = document.getElementById('filter-departamento').value;
+        
+        let url = '/api/horarios?';
+        const params = [];
+        if (desde && hasta) {
+            params.push(`fechaInicio=${desde}`);
+            params.push(`fechaFin=${hasta}`);
+        }
+        if (params.length) url += params.join('&');
+        
         const [horarios, empleados, turnos, departamentos] = await Promise.all([
-            fetch('/api/horarios').then(r => r.json()),
+            fetch(url).then(r => r.json()),
             fetch('/api/empleados').then(r => r.json()),
             fetch('/api/turnos').then(r => r.json()),
             fetch('/api/departamentos').then(r => r.json())
         ]);
+        
+        // Filtrar horarios por departamento
+        let horariosFiltrados = horarios;
+        if (deptoId) {
+            horariosFiltrados = horarios.filter(h => h.empleado && h.empleado.departamentoId == deptoId);
+        }
         
         // Llenar selects
         const selectEmpleado = document.getElementById('horario-empleado');
@@ -530,7 +623,7 @@ async function cargarHorarios() {
                     </tr>
                 </thead>
                 <tbody>
-                    ${horarios.map(h => `
+                    ${horariosFiltrados.map(h => `
                         <tr style="border-bottom: 1px solid #eee; text-align: center;">
                             <td style="padding: 10px;">${formatearFecha(h.fecha)}</td>
                             <td style="padding: 10px;">${h.empleado?.nombre || 'N/A'}</td>
@@ -904,6 +997,7 @@ async function handleNotificacionMedicaSubmit(e) {
         tipoIncapacidad: document.getElementById('notificacion-tipo').value,
         duracion: document.getElementById('notificacion-duracion').value,
         medico: document.getElementById('notificacion-medico').value,
+        institucion: document.getElementById('notificacion-institucion').value,
         observaciones: document.getElementById('notificacion-observaciones').value
     };
     
@@ -1286,13 +1380,14 @@ function actualizarJerarquia() {
         'administrador': 1,
         'rrhh': 2,
         'jefe_departamento': 3,
+        'supervisor': 3,
         'empleado': 4
     };
     
     jerarquiaInput.value = jerarquias[rol] || '';
     
-    // Mostrar selector de departamento solo para jefes
-    deptoGroup.style.display = rol === 'jefe_departamento' ? 'block' : 'none';
+    // Mostrar selector de departamento solo para jefes y supervisores
+    deptoGroup.style.display = (rol === 'jefe_departamento' || rol === 'supervisor') ? 'block' : 'none';
 }
 
 async function handleUsuarioSubmit(e) {
@@ -1446,8 +1541,19 @@ async function generarReporteAsistencia() {
                        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
         
         const resultado = document.getElementById('reporte-asistencia-result');
+        
+        // Mostrar el código de verificación si existe
+        const codigoHTML = datosReporte.codigoVerificacion ? `
+            <div style="background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 8px; padding: 15px; margin: 15px 0; text-align: center;">
+                <strong style="color: #2e7d32; font-size: 0.9em;">CÓDIGO DE VERIFICACIÓN</strong>
+                <div style="font-family: 'Courier New', monospace; font-size: 2em; font-weight: 700; color: #1b5e20; letter-spacing: 6px; margin-top: 5px;">${datosReporte.codigoVerificacion}</div>
+                <p style="color: #555; font-size: 0.85em; margin-top: 5px;">Use este código en "Verificar Docs" para validar la autenticidad del reporte</p>
+            </div>
+        ` : '';
+        
         resultado.innerHTML = `
             <h4>Reporte de Asistencia - ${meses[mes - 1]} ${anio}</h4>
+            ${codigoHTML}
             <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
                 <thead>
                     <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
@@ -1460,7 +1566,7 @@ async function generarReporteAsistencia() {
                     </tr>
                 </thead>
                 <tbody>
-                    ${datosReporte.map(r => `
+                    ${(datosReporte.datos || datosReporte).map(r => `
                         <tr style="border-bottom: 1px solid #eee; text-align: center;">
                             <td style="padding: 10px;">${r.empleado?.nombre || 'N/A'}</td>
                             <td style="padding: 10px;">${r.departamento?.nombre || 'N/A'}</td>
@@ -1479,13 +1585,14 @@ async function generarReporteAsistencia() {
 }
 
 function exportarReporte() {
-    if (datosReporte.length === 0) {
+    const reportData = datosReporte.datos || datosReporte;
+    if (!reportData || reportData.length === 0) {
         alert('Genere un reporte primero');
         return;
     }
     
     let csv = 'Empleado,Departamento,Días Laborados,Faltas,Vacaciones,Incapacidades\n';
-    datosReporte.forEach(r => {
+    reportData.forEach(r => {
         csv += `${r.empleado?.nombre || 'N/A'},${r.departamento?.nombre || 'N/A'},${r.diasConHorario},${r.faltas},${r.vacaciones},${r.incapacidades}\n`;
     });
     
@@ -1510,28 +1617,153 @@ async function cargarAuditoria() {
         const desde = document.getElementById('audit-desde').value;
         const hasta = document.getElementById('audit-hasta').value;
         const accion = document.getElementById('audit-accion').value;
+        const usuario = document.getElementById('audit-usuario').value.trim();
+        const email = document.getElementById('audit-email').value.trim();
         
         let url = '/api/auditoria?';
-        if (desde) url += `desde=${desde}&`;
-        if (hasta) url += `hasta=${hasta}&`;
-        if (accion) url += `accion=${accion}`;
+        if (desde) url += `desde=${encodeURIComponent(desde)}&`;
+        if (hasta) url += `hasta=${encodeURIComponent(hasta)}&`;
+        if (accion) url += `accion=${encodeURIComponent(accion)}&`;
+        if (usuario) url += `usuario=${encodeURIComponent(usuario)}&`;
+        if (email) url += `email=${encodeURIComponent(email)}&`;
         
         const response = await fetch(url);
         const auditoria = await response.json();
         
         const lista = document.getElementById('auditoria-list');
-        lista.innerHTML = auditoria.map(a => `
-            <div class="audit-item">
-                <div class="audit-header">
-                    <span class="audit-action">${a.accion}</span>
-                    <span class="audit-date">${formatearFechaHora(a.fecha)}</span>
+        
+        if (auditoria.length === 0) {
+            lista.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>No se encontraron registros de auditoría con los filtros aplicados</p></div>';
+            return;
+        }
+        
+        // Función para determinar el color según la acción
+        function getAccionColor(accion) {
+            const colores = {
+                'LOGIN': '#27ae60',
+                'LOGOUT': '#e67e22',
+                'LOGIN_FALLIDO': '#e74c3c',
+                'CREAR': '#2ecc71',
+                'ACTUALIZAR': '#3498db',
+                'ELIMINAR': '#e74c3c',
+                'REGISTRAR_FALTA': '#e74c3c',
+                'REGISTRAR_INCAPACIDAD': '#9b59b6',
+                'ASIGNAR_HORARIO': '#1abc9c',
+                'CREAR_USUARIO': '#2ecc71',
+                'ACTUALIZAR_USUARIO': '#3498db',
+                'ELIMINAR_USUARIO': '#e74c3c',
+                'CREAR_EMPLEADO': '#2ecc71',
+                'ACTUALIZAR_EMPLEADO': '#3498db',
+                'ELIMINAR_EMPLEADO': '#e74c3c',
+                'CREAR_DEPARTAMENTO': '#2ecc71',
+                'CREAR_TURNO': '#2ecc71',
+                'ACTUALIZAR_TURNO': '#3498db',
+                'ELIMINAR_TURNO': '#e74c3c',
+                'APROBAR_VACACIONES': '#f39c12',
+                'INTENTO_LOGIN_FALLIDO': '#e74c3c'
+            };
+            return colores[accion] || '#6c757d';
+        }
+        
+        // Función para obtener ícono según la acción
+        function getAccionIcono(accion) {
+            const iconos = {
+                'LOGIN': 'bi-box-arrow-in-right',
+                'LOGOUT': 'bi-box-arrow-right',
+                'LOGIN_FALLIDO': 'bi-shield-exclamation',
+                'CREAR': 'bi-plus-circle',
+                'ACTUALIZAR': 'bi-pencil-square',
+                'ELIMINAR': 'bi-trash',
+                'REGISTRAR_FALTA': 'bi-x-octagon',
+                'REGISTRAR_INCAPACIDAD': 'bi-hospital',
+                'ASIGNAR_HORARIO': 'bi-calendar-check',
+                'CREAR_USUARIO': 'bi-person-plus',
+                'ACTUALIZAR_USUARIO': 'bi-person-gear',
+                'ELIMINAR_USUARIO': 'bi-person-x',
+                'CREAR_EMPLEADO': 'bi-person-plus',
+                'ACTUALIZAR_EMPLEADO': 'bi-person-gear',
+                'ELIMINAR_EMPLEADO': 'bi-person-x',
+                'CREAR_DEPARTAMENTO': 'bi-building-add',
+                'CREAR_TURNO': 'bi-clock',
+                'ACTUALIZAR_TURNO': 'bi-clock-history',
+                'ELIMINAR_TURNO': 'bi-clock',
+                'APROBAR_VACACIONES': 'bi-check-circle',
+                'INTENTO_LOGIN_FALLIDO': 'bi-shield-exclamation'
+            };
+            return iconos[accion] || 'bi-info-circle';
+        }
+        
+        // Función para traducir la acción a español
+        function traducirAccion(accion) {
+            const traducciones = {
+                'LOGIN': 'Inicio de Sesión',
+                'LOGOUT': 'Cierre de Sesión',
+                'LOGIN_FALLIDO': 'Intento de Login Fallido',
+                'INTENTO_LOGIN_FALLIDO': 'Intento de Login Fallido',
+                'CREAR': 'Creación',
+                'ACTUALIZAR': 'Actualización',
+                'ELIMINAR': 'Eliminación',
+                'CREAR_USUARIO': 'Creación de Usuario',
+                'ACTUALIZAR_USUARIO': 'Actualización de Usuario',
+                'ELIMINAR_USUARIO': 'Eliminación de Usuario',
+                'CREAR_EMPLEADO': 'Creación de Empleado',
+                'ACTUALIZAR_EMPLEADO': 'Actualización de Empleado',
+                'ELIMINAR_EMPLEADO': 'Eliminación de Empleado',
+                'CREAR_DEPARTAMENTO': 'Creación de Departamento',
+                'CREAR_TURNO': 'Creación de Turno',
+                'ACTUALIZAR_TURNO': 'Actualización de Turno',
+                'ELIMINAR_TURNO': 'Eliminación de Turno',
+                'REGISTRAR_FALTA': 'Registro de Falta',
+                'REGISTRAR_INCAPACIDAD': 'Registro de Incapacidad',
+                'ASIGNAR_HORARIO': 'Asignación de Horario',
+                'ACTUALIZAR_HORARIO': 'Actualización de Horario',
+                'ELIMINAR_HORARIO': 'Eliminación de Horario',
+                'APROBAR_VACACIONES': 'Aprobación de Vacaciones'
+            };
+            return traducciones[accion] || accion;
+        }
+        
+        lista.innerHTML = auditoria.map(a => {
+            const color = getAccionColor(a.accion);
+            const icono = getAccionIcono(a.accion);
+            const accionTxt = traducirAccion(a.accion);
+            
+            // Extraer posible email del detalle si existe
+            const emailMatch = a.detalle ? a.detalle.match(/\(([^)]+@[^)]+)\)/) : null;
+            const emailInfo = emailMatch ? emailMatch[1] : (a.usuarioEmail || '');
+            
+            return `
+                <div class="audit-item">
+                    <div class="audit-header">
+                        <span class="audit-action" style="background: ${color}20; color: ${color}; border: 1px solid ${color}40;">
+                            <i class="bi ${icono}"></i> ${accionTxt}
+                        </span>
+                        <span class="audit-date" title="${formatearFechaHora(a.fecha)}">
+                            <i class="bi bi-calendar3"></i> ${formatearFecha(a.fecha)} 
+                            <i class="bi bi-clock"></i> ${new Date(a.fecha).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'})}
+                        </span>
+                    </div>
+                    <div class="audit-details">
+                        <i class="bi bi-info-circle" style="color: #3498db; margin-right: 6px;"></i>
+                        ${a.detalle || 'Sin detalles'}
+                    </div>
+                    <div class="audit-footer">
+                        <span class="audit-user">
+                            <i class="bi bi-person-circle"></i> 
+                            <strong>${a.usuarioNombre || 'Sistema'}</strong>
+                            ${emailInfo ? `<span style="color: #8b95a5; font-size: 0.85em;">(${emailInfo})</span>` : ''}
+                        </span>
+                        <span class="audit-ip">
+                            <i class="bi bi-globe2"></i> ${a.ip || 'N/A'}
+                        </span>
+                    </div>
                 </div>
-                <div class="audit-details">${a.detalle}</div>
-                <div class="audit-ip">IP: ${a.ip} | Usuario: ${a.usuarioNombre}</div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     } catch (error) {
-        console.error('Error:', error);
+        console.error('Error al cargar auditoría:', error);
+        const lista = document.getElementById('auditoria-list');
+        lista.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>Error al cargar los registros de auditoría</p></div>';
     }
 }
 
@@ -1550,6 +1782,141 @@ function formatearFechaHora(fechaStr) {
     const fecha = new Date(fechaStr);
     return fecha.toLocaleString('es-ES');
 }
+
+// ====================================
+// VERIFICACIÓN DE DOCUMENTOS
+// ====================================
+
+async function verificarDocumento() {
+    const codigo = document.getElementById('verify-codigo').value.trim().toUpperCase();
+    const resultado = document.getElementById('verify-result');
+    
+    if (!codigo || codigo.length !== 8) {
+        resultado.innerHTML = `
+            <div class="verify-error">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div>
+                    <strong>Código inválido</strong>
+                    <p>El código debe tener exactamente 8 caracteres alfanuméricos.</p>
+                </div>
+            </div>
+        `;
+        return;
+    }
+    
+    resultado.innerHTML = '<div class="verify-loading"><i class="bi bi-arrow-repeat"></i> Verificando código...</div>';
+    
+    try {
+        const response = await fetch(`/api/reportes/verificar/${codigo}`);
+        const data = await response.json();
+        
+        if (response.ok && data.valido) {
+            const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                           'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            
+            resultado.innerHTML = `
+                <div class="verify-success">
+                    <div class="verify-success-header">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <strong>Documento Verificado Exitosamente</strong>
+                            <p>El código de verificación corresponde a un reporte oficial generado en el sistema.</p>
+                        </div>
+                    </div>
+                    <div class="verify-details">
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Código de Verificación</span>
+                            <span class="verify-detail-value verify-code-display">${data.codigoVerificacion}</span>
+                        </div>
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Fecha de Generación</span>
+                            <span class="verify-detail-value">${formatearFechaHora(data.fechaGeneracion)}</span>
+                        </div>
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Período del Reporte</span>
+                            <span class="verify-detail-value">${meses[data.mes - 1]} ${data.anio}</span>
+                        </div>
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Departamento</span>
+                            <span class="verify-detail-value">${data.departamento}</span>
+                        </div>
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Empleados Reportados</span>
+                            <span class="verify-detail-value">${data.totalEmpleados}</span>
+                        </div>
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Días Laborales</span>
+                            <span class="verify-detail-value">${data.totalDiasLaborales}</span>
+                        </div>
+                        <div class="verify-detail-row">
+                            <span class="verify-detail-label">Generado por</span>
+                            <span class="verify-detail-value">${data.usuarioGenero}</span>
+                        </div>
+                    </div>
+                    <div class="verify-table-container">
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <thead>
+                                <tr style="background: #0f2744; color: rgba(255,255,255,0.9); text-align: center;">
+                                    <th style="padding: 10px;">Empleado</th>
+                                    <th style="padding: 10px;">Departamento</th>
+                                    <th style="padding: 10px;">Días Laborados</th>
+                                    <th style="padding: 10px;">Faltas</th>
+                                    <th style="padding: 10px;">Vacaciones</th>
+                                    <th style="padding: 10px;">Incapacidades</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.datos.map(r => `
+                                    <tr style="border-bottom: 1px solid #eee; text-align: center;">
+                                        <td style="padding: 8px;">${r.empleado?.nombre || 'N/A'}</td>
+                                        <td style="padding: 8px;">${r.departamento?.nombre || 'N/A'}</td>
+                                        <td style="padding: 8px;">${r.diasConHorario} / ${r.totalDiasLaborales}</td>
+                                        <td style="padding: 8px; color: #e74c3c;">${r.faltas}</td>
+                                        <td style="padding: 8px; color: #27ae60;">${r.vacaciones}</td>
+                                        <td style="padding: 8px; color: #3498db;">${r.incapacidades}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        } else {
+            resultado.innerHTML = `
+                <div class="verify-error">
+                    <i class="bi bi-shield-exclamation"></i>
+                    <div>
+                        <strong>Documento No Encontrado</strong>
+                        <p>${data.error || 'No se encontró ningún documento con ese código de verificación. Verifique que el código sea correcto.'}</p>
+                    </div>
+                </div>
+            `;
+        }
+    } catch (error) {
+        console.error('Error verificando documento:', error);
+        resultado.innerHTML = `
+            <div class="verify-error">
+                <i class="bi bi-wifi-off"></i>
+                <div>
+                    <strong>Error de conexión</strong>
+                    <p>No se pudo conectar con el servidor. Intente nuevamente más tarde.</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Permitir presionar Enter en el campo de código
+document.addEventListener('DOMContentLoaded', function() {
+    const verifyInput = document.getElementById('verify-codigo');
+    if (verifyInput) {
+        verifyInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                verificarDocumento();
+            }
+        });
+    }
+});
 
 // ====================================
 // DARK MODE

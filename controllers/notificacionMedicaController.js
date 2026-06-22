@@ -36,7 +36,7 @@ async function listar(req, res) {
 // Crear notificación médica
 async function crear(req, res) {
     try {
-        const { empleadoId, fecha, tipoIncapacidad, duracion, medico, observaciones } = req.body;
+        const { empleadoId, fecha, tipoIncapacidad, duracion, medico, institucion, observaciones } = req.body;
         const database = db.readDatabase();
         
         const empleado = database.empleados.find(e => e.id === empleadoId);
@@ -57,6 +57,7 @@ async function crear(req, res) {
             tipoIncapacidad: tipoIncapacidad || 'enfermedad',
             duracion: parseInt(duracion) || 1,
             medico: medico || '',
+            institucion: institucion || '',
             observaciones: observaciones || '',
             registradaPor: req.session.usuarioId,
             fechaRegistro: new Date().toISOString()

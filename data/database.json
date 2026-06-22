@@ -697,6 +697,537 @@
       "detalle": "Usuario Administrador Principal  inició sesión",
       "ip": "127.0.0.1",
       "fecha": "2026-06-01T17:51:19.767Z"
+    },
+    {
+      "id": "84818743-5316-4994-a8cd-2081ea5bea80",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-01T18:29:39.341Z"
+    },
+    {
+      "id": "6ded7ce8-24f2-4011-8ef0-2c1082370b96",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T14:01:39.870Z"
+    },
+    {
+      "id": "bac2978b-c3d1-4896-aa19-5ff5f940fdc0",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T14:01:44.221Z"
+    },
+    {
+      "id": "6b4ad7e9-0703-42d2-9b4f-1544fe3aeb76",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T14:06:26.257Z"
+    },
+    {
+      "id": "7d310ef3-e317-4d95-a2a9-f9d792c150be",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T14:18:43.490Z"
+    },
+    {
+      "id": "06e3ed39-ee62-44d4-a4df-81da66451062",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T14:18:51.428Z"
+    },
+    {
+      "id": "fd30cc0c-6722-4fd5-9058-aa8b46a087b8",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T15:04:11.983Z"
+    },
+    {
+      "id": "c3f71c47-2399-4bad-bb84-4802d465f59c",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T15:04:15.460Z"
+    },
+    {
+      "id": "6c3c36a8-38c6-4d87-ac61-663922f15028",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGOUT",
+      "detalle": "Usuario Administrador Principal  cerró sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-04T15:05:03.046Z"
+    },
+    {
+      "id": "120415fd-99a0-479e-b46d-77658e2e043b",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-18T14:38:16.855Z"
+    },
+    {
+      "id": "0a4d6d59-5a1a-4549-8e6d-db28928ddce7",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-18T14:50:48.232Z"
+    },
+    {
+      "id": "98914bee-b674-45a5-8c03-a1d93e39bccf",
+      "usuarioId": "admin-001",
+      "usuarioNombre": "Administrador Principal ",
+      "accion": "LOGIN",
+      "detalle": "Usuario Administrador Principal  inició sesión",
+      "ip": "127.0.0.1",
+      "fecha": "2026-06-18T15:11:02.358Z"
+    }
+  ],
+  "reportes": [
+    {
+      "id": "cba5df96-4c75-4861-91aa-c228b9a44d22",
+      "codigoVerificacion": "926GQ29W",
+      "fechaGeneracion": "2026-06-18T14:38:32.079Z",
+      "mes": 1,
+      "anio": 2026,
+      "departamentoId": null,
+      "departamentoNombre": "Todos los departamentos",
+      "totalDiasLaborales": 22,
+      "datos": [
+        {
+          "empleado": {
+            "id": "emp-001",
+            "nombre": "Juan Pérez",
+            "cedula": "12345678"
+          },
+          "departamento": {
+            "id": "dept-003",
+            "nombre": "Tecnología"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-002",
+            "nombre": "María López",
+            "cedula": "23456789"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-e1eb0eeb",
+            "nombre": "pepe ",
+            "cedula": "31526541"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-6e2c1821",
+            "nombre": "pepe ",
+            "cedula": "31526549"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        }
+      ],
+      "usuarioGenero": "Desconocido"
+    },
+    {
+      "id": "1b28c9d2-8253-4386-9345-abfc23c7c344",
+      "codigoVerificacion": "HAQKYJ7L",
+      "fechaGeneracion": "2026-06-18T14:38:35.474Z",
+      "mes": 1,
+      "anio": 2026,
+      "departamentoId": null,
+      "departamentoNombre": "Todos los departamentos",
+      "totalDiasLaborales": 22,
+      "datos": [
+        {
+          "empleado": {
+            "id": "emp-001",
+            "nombre": "Juan Pérez",
+            "cedula": "12345678"
+          },
+          "departamento": {
+            "id": "dept-003",
+            "nombre": "Tecnología"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-002",
+            "nombre": "María López",
+            "cedula": "23456789"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-e1eb0eeb",
+            "nombre": "pepe ",
+            "cedula": "31526541"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-6e2c1821",
+            "nombre": "pepe ",
+            "cedula": "31526549"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        }
+      ],
+      "usuarioGenero": "Desconocido"
+    },
+    {
+      "id": "7c820e8a-e77b-428d-8bf5-455749aa1f60",
+      "codigoVerificacion": "35CZ4PSB",
+      "fechaGeneracion": "2026-06-18T14:38:41.592Z",
+      "mes": 3,
+      "anio": 2026,
+      "departamentoId": "dept-001",
+      "departamentoNombre": "Dirección General",
+      "totalDiasLaborales": 22,
+      "datos": [],
+      "usuarioGenero": "Desconocido"
+    },
+    {
+      "id": "94e1814c-3f83-459d-aa1a-8cabcf27ac60",
+      "codigoVerificacion": "VL4SREJV",
+      "fechaGeneracion": "2026-06-18T14:38:41.681Z",
+      "mes": 3,
+      "anio": 2026,
+      "departamentoId": "dept-001",
+      "departamentoNombre": "Dirección General",
+      "totalDiasLaborales": 22,
+      "datos": [],
+      "usuarioGenero": "Desconocido"
+    },
+    {
+      "id": "e7350cc5-5514-4c96-932e-9bbb6da8bed1",
+      "codigoVerificacion": "STFYU8KX",
+      "fechaGeneracion": "2026-06-18T14:39:07.497Z",
+      "mes": 3,
+      "anio": 2026,
+      "departamentoId": "dept-001",
+      "departamentoNombre": "Dirección General",
+      "totalDiasLaborales": 22,
+      "datos": [],
+      "usuarioGenero": "Desconocido"
+    },
+    {
+      "id": "fbc51b9e-61da-4f13-8fd0-d40207c7839e",
+      "codigoVerificacion": "5ZU9Z5S7",
+      "fechaGeneracion": "2026-06-18T14:51:25.805Z",
+      "mes": 6,
+      "anio": 2026,
+      "departamentoId": null,
+      "departamentoNombre": "Todos los departamentos",
+      "totalDiasLaborales": 22,
+      "datos": [
+        {
+          "empleado": {
+            "id": "emp-001",
+            "nombre": "Juan Pérez",
+            "cedula": "12345678"
+          },
+          "departamento": {
+            "id": "dept-003",
+            "nombre": "Tecnología"
+          },
+          "diasConHorario": 1,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 1,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-002",
+            "nombre": "María López",
+            "cedula": "23456789"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-e1eb0eeb",
+            "nombre": "pepe ",
+            "cedula": "31526541"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-6e2c1821",
+            "nombre": "pepe ",
+            "cedula": "31526549"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        }
+      ],
+      "usuarioGenero": "Administrador Principal "
+    },
+    {
+      "id": "f17f5e5f-3a2e-4207-99ca-4af508b30e6f",
+      "codigoVerificacion": "9W64TN3V",
+      "fechaGeneracion": "2026-06-18T14:53:50.949Z",
+      "mes": 1,
+      "anio": 2026,
+      "departamentoId": null,
+      "departamentoNombre": "Todos los departamentos",
+      "totalDiasLaborales": 22,
+      "datos": [
+        {
+          "empleado": {
+            "id": "emp-001",
+            "nombre": "Juan Pérez",
+            "cedula": "12345678"
+          },
+          "departamento": {
+            "id": "dept-003",
+            "nombre": "Tecnología"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-002",
+            "nombre": "María López",
+            "cedula": "23456789"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-e1eb0eeb",
+            "nombre": "pepe ",
+            "cedula": "31526541"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-6e2c1821",
+            "nombre": "pepe ",
+            "cedula": "31526549"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        }
+      ],
+      "usuarioGenero": "Administrador Principal "
+    },
+    {
+      "id": "0d984a42-ac24-42b2-a5c7-7a36d6f17a5d",
+      "codigoVerificacion": "BW8DJT2J",
+      "fechaGeneracion": "2026-06-18T15:17:54.601Z",
+      "mes": 1,
+      "anio": 2026,
+      "departamentoId": null,
+      "departamentoNombre": "Todos los departamentos",
+      "totalDiasLaborales": 22,
+      "datos": [
+        {
+          "empleado": {
+            "id": "emp-001",
+            "nombre": "Juan Pérez",
+            "cedula": "12345678"
+          },
+          "departamento": {
+            "id": "dept-003",
+            "nombre": "Tecnología"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-002",
+            "nombre": "María López",
+            "cedula": "23456789"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-e1eb0eeb",
+            "nombre": "pepe ",
+            "cedula": "31526541"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        },
+        {
+          "empleado": {
+            "id": "emp-6e2c1821",
+            "nombre": "pepe ",
+            "cedula": "31526549"
+          },
+          "departamento": {
+            "id": "dept-002",
+            "nombre": "Recursos Humanos"
+          },
+          "diasConHorario": 0,
+          "totalDiasLaborales": 22,
+          "faltas": 0,
+          "vacaciones": 0,
+          "incapacidades": 0
+        }
+      ],
+      "usuarioGenero": "Administrador Principal "
     }
   ]
 }
